@@ -2128,6 +2128,8 @@
           watchLater: [],
           mutedSources: [],
           liveVideos: [],
+          lastShownVideoIds: [],
+          videoRotateIds: [],
           readIds: [],
           lastVisitTs: 0,
           sectionOrder: [],
@@ -2185,6 +2187,8 @@
             watchLater: Array.isArray(p.watchLater) ? p.watchLater : [],
             mutedSources: Array.isArray(p.mutedSources) ? p.mutedSources : [],
             liveVideos: Array.isArray(p.liveVideos) ? p.liveVideos : [],
+            lastShownVideoIds: Array.isArray(p.lastShownVideoIds) ? p.lastShownVideoIds : [],
+            videoRotateIds: Array.isArray(p.videoRotateIds) ? p.videoRotateIds : [],
             readIds: Array.isArray(p.readIds) ? p.readIds : [],
             lastVisitTs: Number(p.lastVisitTs) || 0,
             sectionOrder: Array.isArray(p.sectionOrder) ? p.sectionOrder : [],
@@ -2268,7 +2272,7 @@
             sections: state.sections.filter(s => !s.isCustom).map(s => ({ id: s.id, enabled: s.enabled })),
             customSections: state.sections.filter(s => s.isCustom).map(s => ({ id: s.id, title: s.title, enabled: s.enabled })),
             customFeeds: state.customFeeds, bookmarks: state.bookmarks,
-            freshness: state.freshness, savedSubTab: state.savedSubTab, watchLater: state.watchLater, mutedSources: state.mutedSources, liveVideos: (state.liveVideos || []).slice(0, 30), readIds: (state.readIds || []).slice(-300), lastVisitTs: state.lastVisitTs || 0, sectionOrder: state.sections.map(s => s.id), liked: state.liked, dismissed: state.dismissed, taste: state.taste, liveBySec
+            freshness: state.freshness, savedSubTab: state.savedSubTab, watchLater: state.watchLater, mutedSources: state.mutedSources, liveVideos: (state.liveVideos || []).slice(0, 40), lastShownVideoIds: (state.lastShownVideoIds || []).slice(-30), videoRotateIds: (state.videoRotateIds || []).slice(-60), readIds: (state.readIds || []).slice(-300), lastVisitTs: state.lastVisitTs || 0, sectionOrder: state.sections.map(s => s.id), liked: state.liked, dismissed: state.dismissed, taste: state.taste, liveBySec
           }));
         } catch (e) {}
       }
@@ -2842,6 +2846,36 @@
         ).join("");
       }
 
+      function sortVideosNewestFirst(list) {
+        const BUCKET_MS = 14 * 86400000; // 14-day freshness bucket for taste tie-breaking
+        return list.slice().sort((a, b) => {
+          const ma = parsePubMs(a.pubDate) || 0;
+          const mb = parsePubMs(b.pubDate) || 0;
+          const ba = ma ? Math.floor(ma / BUCKET_MS) : 0;
+          const bb = mb ? Math.floor(mb / BUCKET_MS) : 0;
+          if (state.sortMode === "curated" && ba === bb) {
+            const ta = getTasteScore(a.secId, a.source, a.title);
+            const tb = getTasteScore(b.secId, b.source, b.title);
+            if (ta !== tb) return tb - ta;
+          }
+          if (mb !== ma) return mb - ma;
+          return getTasteScore(b.secId, b.source, b.title) - getTasteScore(a.secId, a.source, a.title);
+        });
+      }
+
+      function applyVideoRotation(sortedList) {
+        const rotSet = new Set(state.videoRotateIds || []);
+        if (!rotSet.size) return sortedList;
+        const fresh = [];
+        const cycled = [];
+        for (const v of sortedList) {
+          if (rotSet.has(v.id)) cycled.push(v);
+          else fresh.push(v);
+        }
+        // If fewer than 10 unseen remain, still put fresh ones first and backfill with cycled newest-first
+        return [...fresh, ...cycled];
+      }
+
       function getVideoPoolForTab(enabled, ignoreTab) {
         const enabledIds = new Set(enabled.map(s => s.id));
         const customVids = [];
@@ -2868,19 +2902,16 @@
         const activeCustom = customVids.filter(v => !isDismissed(v.id, null) && !isSourceMuted(v.source));
 
         if (!ignoreTab && state.activeTab !== "all") {
-          const allCombined = [...activeCustom, ...combinedReal];
-          const matching = allCombined.filter(v => v.secId === state.activeTab);
-          const rest = allCombined.filter(v => v.secId !== state.activeTab);
-          return matching.length >= 4 ? matching : [...matching, ...rest];
+          const sortedReal = applyVideoRotation(sortVideosNewestFirst(combinedReal));
+          const matching = sortedReal.filter(v => v.secId === state.activeTab);
+          const customMatch = activeCustom.filter(v => v.secId === state.activeTab);
+          const rest = sortedReal.filter(v => v.secId !== state.activeTab);
+          const primary = [...matching, ...customMatch];
+          return primary.length >= 4 ? primary : [...primary, ...rest];
         }
 
-        const rankedReal = combinedReal.slice();
-        if (state.sortMode === "curated") {
-          rankedReal.sort((a, b) => getTasteScore(b.secId, b.source, b.title) - getTasteScore(a.secId, a.source, a.title));
-        } else {
-          rankedReal.sort((a, b) => (parsePubMs(b.pubDate) || 0) - (parsePubMs(a.pubDate) || 0));
-        }
-        const out = rankedReal.slice();
+        const sortedAll = applyVideoRotation(sortVideosNewestFirst(combinedReal));
+        const out = sortedAll.slice();
         activeCustom.slice(0, 2).forEach((cv, i) => {
           out.splice(Math.min(out.length, 4 + i * 4), 0, cv);
         });
@@ -2909,7 +2940,9 @@
           row.innerHTML = `<div style="font-size:12px;color:var(--ink-soft);padding:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>No videos match this filter.</span>${state.freshness !== "all" ? '<button type="button" class="btn-ghost" data-reset-fresh="1" style="padding:4px 10px;font-size:11px;">Show All Ages</button>' : ''}</div>`;
           return;
         }
-        row.innerHTML = pool.slice(0, 10).map((v, idx) => {
+        const topTen = pool.slice(0, 10);
+        state.lastShownVideoIds = topTen.map(v => v.id);
+        row.innerHTML = topTen.map((v, idx) => {
           const ytId = v.ytId || extractYouTubeId(v.url);
           const fb = getCoverArt(v.secId, v.source, v.title, idx + 11);
           const img = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : fb;
@@ -3567,7 +3600,10 @@
         state.searchQuery = ""; document.getElementById("search-input").value = "";
         document.getElementById("search-bar-wrap").classList.remove("open"); render();
       });
-      document.getElementById("refresh-all-btn").addEventListener("click", () => refreshRSS(false));
+      document.getElementById("refresh-all-btn").addEventListener("click", async () => {
+        await Promise.allSettled([refreshRSS(false), pullFreshYouTubeVideos(true)]);
+        showToast("Rotated 10 fresh videos to the top");
+      });
       document.getElementById("open-manage-btn").addEventListener("click", () => { renderModal(); document.getElementById("manage-modal").classList.add("open"); });
       document.getElementById("close-manage-btn").addEventListener("click", () => document.getElementById("manage-modal").classList.remove("open"));
       document.getElementById("manage-modal").addEventListener("click", e => { if (e.target.id === "manage-modal") e.target.classList.remove("open"); });
@@ -3865,10 +3901,24 @@
       });
       document.getElementById("queue-cat-filter").addEventListener("change", renderQueueModal);
 
-      document.getElementById("pull-fresh-vids-btn").addEventListener("click", async () => {
-        const btn = document.getElementById("pull-fresh-vids-btn");
-        btn.disabled = true;
-        btn.textContent = "Pulling…";
+      function rotateTopVideos() {
+        const shown = (state.lastShownVideoIds || []).slice();
+        if (!shown.length) return 0;
+        const enabled = getEnabledSections();
+        const totalAvail = getVideoPoolForTab(enabled, false).length;
+        // Accumulate rotated-out IDs so each refresh reveals a brand-new set of 10 until the pool wraps
+        const nextRot = new Set(state.videoRotateIds || []);
+        shown.forEach(id => nextRot.add(id));
+        if (nextRot.size >= Math.max(10, totalAvail - 4)) {
+          // Wrap cleanly: keep only the most recent 10 pushed to the back
+          state.videoRotateIds = shown.slice();
+        } else {
+          state.videoRotateIds = Array.from(nextRot);
+        }
+        return Math.min(10, totalAvail);
+      }
+
+      async function pullFreshYouTubeVideos(rotateNow) {
         let added = 0;
         const existingIds = new Set([...(state.liveVideos || []), ...VIDEO_POOL].map(v => v.ytId));
         await Promise.allSettled(YT_CHANNEL_FEEDS.map(async ch => {
@@ -3878,7 +3928,7 @@
             if (!res.ok) return;
             const data = await res.json();
             if (data.status !== "ok" || !Array.isArray(data.items)) return;
-            data.items.slice(0, 2).forEach(it => {
+            data.items.slice(0, 3).forEach(it => {
               const title = String(it.title || "").trim();
               if (!title || /\bnasa\b/i.test(title) || /\bwebb telescope\b/i.test(title)) return;
               const ytId = extractYouTubeId(it.link);
@@ -3893,12 +3943,22 @@
             });
           } catch (e) {}
         }));
-        btn.disabled = false;
-        btn.textContent = "Pull Fresh Videos";
+        const rotated = rotateNow ? rotateTopVideos() : 0;
         saveState();
         render();
-        renderQueueModal();
-        showToast(added > 0 ? `Added ${added} fresh YouTube video${added === 1 ? "" : "s"}` : "Video queue is up to date");
+        if (document.getElementById("queue-modal").classList.contains("open")) renderQueueModal();
+        return { added, rotated };
+      }
+
+      document.getElementById("pull-fresh-vids-btn").addEventListener("click", async () => {
+        const btn = document.getElementById("pull-fresh-vids-btn");
+        btn.disabled = true;
+        btn.textContent = "Pulling…";
+        const { added, rotated } = await pullFreshYouTubeVideos(true);
+        btn.disabled = false;
+        btn.textContent = "Pull Fresh Videos";
+        if (added > 0) showToast(`Added ${added} new + rotated ${rotated} fresh videos to the top`);
+        else showToast(`Rotated ${rotated} fresh videos to the top`);
       });
 
       // ===== Export / Import Backup (Settings -> My Taste) =====

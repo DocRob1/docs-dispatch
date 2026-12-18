@@ -831,6 +831,56 @@
       font-family: var(--font-mono); font-size: 11px; overflow-x: auto;
     }
 
+    .video-card-wrap {
+      flex: 0 0 68%;
+      max-width: 290px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    @media (min-width: 640px) { .video-card-wrap { flex: 0 0 38%; } }
+    .video-card-link { display: flex; flex-direction: column; gap: 6px; }
+    .video-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .v-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-pill);
+      color: var(--ink-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v-mini-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .v-mini-btn.liked { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .v-mini-btn.dismiss:hover { border-color: rgba(248,113,113,0.5); color: #f87171; }
+    .swipe-dismissing {
+      transform: translateX(-115%) !important;
+      opacity: 0 !important;
+      transition: transform 0.22s ease, opacity 0.22s ease !important;
+    }
+    .taste-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .taste-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .taste-chip.pos { border-color: rgba(126,224,154,0.45); color: var(--live-fg); background: var(--live-bg); }
+    .taste-chip.neg { border-color: rgba(248,113,113,0.45); color: #f87171; background: rgba(248,113,113,0.1); }
     .toast {
       position: fixed;
       bottom: 84px;
@@ -838,7 +888,7 @@
       transform: translateX(-50%) translateY(16px);
       background: #1e293b;
       color: #f8fafc;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -847,8 +897,22 @@
       transition: all 0.2s ease;
       z-index: 200;
       border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-undo {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -959,6 +1023,7 @@
       <div class="modal-tabs" role="tablist">
         <button type="button" class="m-tab active" data-mtab="sections" role="tab">Layout &amp; Sections</button>
         <button type="button" class="m-tab" data-mtab="feeds" role="tab">RSS &amp; Custom Feeds</button>
+        <button type="button" class="m-tab" data-mtab="taste" role="tab">My Taste</button>
         <button type="button" class="m-tab" data-mtab="host" role="tab">Host $0 &amp; Pin</button>
       </div>
       <div class="modal-body">
@@ -974,6 +1039,16 @@
               <button type="button" class="mini-btn" data-layout="compact">List</button>
             </div>
           </div>
+          <form class="form-grid" id="add-category-form">
+            <div class="field">
+              <label for="cat-name-input">+ Add Custom Category Tab (Plain Keyword)</label>
+              <input id="cat-name-input" type="text" placeholder="e.g., Meta Muse, Austin BBQ, Guitar Pedals" required />
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="submit" class="btn-primary">+ Add Category</button>
+              <span style="font-size:11px;color:var(--ink-soft);">Auto-pulls live Google News RSS + YouTube videos. Delete anytime.</span>
+            </div>
+          </form>
           <div id="section-toggles-list" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
 
@@ -996,8 +1071,8 @@
               <select id="feed-section-select"></select>
             </div>
             <div class="field">
-              <label for="feed-url-input">URL (https://...)</label>
-              <input id="feed-url-input" type="url" placeholder="https://example.com/feed.xml" required />
+              <label for="feed-url-input">Website, Domain, or Feed URL</label>
+              <input id="feed-url-input" type="text" placeholder="e.g., cnet.com, engadget.com, or https://site.com/feed.xml" required />
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="submit" class="btn-primary">Add Feed</button>
@@ -1005,6 +1080,30 @@
             </div>
           </form>
           <div id="custom-feeds-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+
+        <div class="m-pane" id="mpane-taste">
+          <div class="guide-card">
+            <h3>My Taste (100% Private · On-Device Only)</h3>
+            <p>All likes, bookmarks, reads, listens, shares, and dismissals are stored strictly in <code>localStorage</code> on this device—zero external servers, zero tracking. Used to float stories &amp; videos you care about higher in <strong>Curated / For You</strong>.</p>
+          </div>
+          <div class="guide-card">
+            <h3>Boosted Topics &amp; Sources</h3>
+            <div class="taste-chips" id="taste-boosted-list"></div>
+          </div>
+          <div class="guide-card">
+            <h3>Muted / Downranked</h3>
+            <div class="taste-chips" id="taste-muted-list"></div>
+          </div>
+          <div class="guide-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span id="taste-stats-label" style="font-family:var(--font-mono);font-size:11.5px;">0 liked · 0 dismissed</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-ghost" id="restore-dismissed-btn">Restore Dismissed Items</button>
+                <button type="button" class="btn-ghost" id="reset-taste-btn" style="color:#f87171;border-color:rgba(248,113,113,0.4);">Reset Learning</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="m-pane" id="mpane-host">
@@ -1066,14 +1165,15 @@
         bbq: [["#38160e", "#6e2a17"], ["#291710", "#54301c"], ["#301a11", "#66341c"]],
         audio: [["#211a16", "#4c3726"], ["#18242b", "#2e4652"], ["#2a1f18", "#5e3e26"]],
         woodworking: [["#2e2015", "#5c3e26"], ["#241c15", "#4c3a28"], ["#342417", "#69482c"]],
-        movies: [["#18181b", "#382218"], ["#1a1816", "#3d3935"], ["#221923", "#472a36"]]
+        movies: [["#18181b", "#382218"], ["#1a1816", "#3d3935"], ["#221923", "#472a36"]],
+        custom: [["#172636", "#2c4a66"], ["#231d33", "#443663"], ["#182c2a", "#2b524d"]]
       };
 
       const SVG_CACHE = {};
       function getCoverArt(secId, source, title, idx) {
         const key = `${secId}|${source}|${idx}`;
         if (SVG_CACHE[key]) return SVG_CACHE[key];
-        const set = PALETTES[secId] || PALETTES.tech;
+        const set = PALETTES[secId] || PALETTES.custom;
         const [c1, c2] = set[idx % set.length];
         const src = String(source || "DISPATCH").replace(/[<>&"']/g, "").slice(0, 20).toUpperCase();
         const words = String(title || "").replace(/[<>&"']/g, "").split(/\s+/).slice(0, 4).join(" ");
@@ -1092,8 +1192,9 @@
       }
 
       const DEFAULT_FEEDS = [
-        { id: "rf-ars", title: "Ars Technica", type: "rss", sectionId: "tech", url: "https://feeds.arstechnica.com/arstechnica/index" },
+        { id: "rf-cnet", title: "CNET", type: "rss", sectionId: "tech", url: "https://www.cnet.com/rss/news/" },
         { id: "rf-verge", title: "The Verge", type: "rss", sectionId: "tech", url: "https://www.theverge.com/rss/index.xml" },
+        { id: "rf-ars", title: "Ars Technica", type: "rss", sectionId: "tech", url: "https://feeds.arstechnica.com/arstechnica/index" },
         { id: "rf-tc", title: "TechCrunch", type: "rss", sectionId: "tech", url: "https://techcrunch.com/feed/" },
         { id: "rf-wired", title: "Wired", type: "rss", sectionId: "tech", url: "https://www.wired.com/feed/rss" },
         { id: "rf-mit-ai", title: "MIT Tech Review (AI)", type: "rss", sectionId: "ai", url: "https://www.technologyreview.com/topic/artificial-intelligence/feed" },
@@ -1104,6 +1205,109 @@
         { id: "rf-vik", title: "Vikings.com News", type: "rss", sectionId: "vikings", url: "https://www.vikings.com/rss/news" },
         { id: "rf-aribs", title: "AmazingRibs", type: "rss", sectionId: "bbq", url: "https://amazingribs.com/feed/" },
         { id: "rf-indie", title: "IndieWire", type: "rss", sectionId: "movies", url: "https://www.indiewire.com/feed/" }
+      ];
+
+      const KNOWN_SITE_RSS = {
+        "cnet.com": "https://www.cnet.com/rss/news/",
+        "theverge.com": "https://www.theverge.com/rss/index.xml",
+        "arstechnica.com": "https://feeds.arstechnica.com/arstechnica/index",
+        "techcrunch.com": "https://techcrunch.com/feed/",
+        "wired.com": "https://www.wired.com/feed/rss",
+        "engadget.com": "https://www.engadget.com/rss.xml",
+        "9to5google.com": "https://9to5google.com/feed/",
+        "sammobile.com": "https://www.sammobile.com/feed/",
+        "androidpolice.com": "https://www.androidpolice.com/feed/",
+        "tomshardware.com": "https://www.tomshardware.com/feeds/all",
+        "hackaday.com": "https://hackaday.com/feed/",
+        "quantamagazine.org": "https://www.quantamagazine.org/feed/",
+        "indiewire.com": "https://www.indiewire.com/feed/",
+        "variety.com": "https://variety.com/feed/",
+        "amazingribs.com": "https://amazingribs.com/feed/",
+        "soundonsound.com": "https://www.soundonsound.com/rss"
+      };
+
+      function buildGoogleNewsRss(query) {
+        return "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=en-US&gl=US&ceid=US:en";
+      }
+
+      function normalizeFeedUrl(rawInput, title, type) {
+        const raw = String(rawInput || "").trim();
+        if (!raw) return "";
+        if (type === "youtube") {
+          if (/^https?:\/\//i.test(raw)) return raw;
+          if (/youtube\.com|youtu\.be/i.test(raw)) return "https://" + raw.replace(/^\/+/, "");
+          return "https://www.youtube.com/results?search_query=" + encodeURIComponent(raw || title);
+        }
+        if (type === "topic") {
+          if (/^https?:\/\//i.test(raw)) return raw;
+          if (raw.includes(".")) return "https://" + raw.replace(/^\/+/, "");
+          return "https://news.google.com/search?q=" + encodeURIComponent(raw || title);
+        }
+        // type === "rss": support full RSS URLs, bare domains, or plain site names
+        if (/^https?:\/\//i.test(raw) && /(\/feed\/?|\/rss\/?|\.xml|\.rss|news\.google\.com\/rss)/i.test(raw)) {
+          return raw;
+        }
+        const cleaned = raw.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split(/[/?#]/)[0].toLowerCase();
+        if (KNOWN_SITE_RSS[cleaned]) return KNOWN_SITE_RSS[cleaned];
+        // Check if user typed a known name without .com (e.g. "cnet", "engadget", "the verge")
+        const compact = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
+        for (const [dom, rssUrl] of Object.entries(KNOWN_SITE_RSS)) {
+          if (dom.split(".")[0] === compact) return rssUrl;
+        }
+        if (cleaned.includes(".")) {
+          return buildGoogleNewsRss("site:" + cleaned);
+        }
+        return buildGoogleNewsRss(raw || title);
+      }
+
+      function makeCustomSectionObj(id, name) {
+        const clean = String(name || "").trim();
+        const shortName = clean.length > 16 ? clean.slice(0, 15) + "…" : clean;
+        const gnewsWeb = "https://news.google.com/search?q=" + encodeURIComponent(clean) + "&hl=en-US&gl=US&ceid=US:en";
+        const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent(clean + " news review");
+        return {
+          id,
+          num: "NEW",
+          short: shortName,
+          title: clean,
+          subtitle: "Custom topic · Auto-updated via Google News RSS & YouTube.",
+          enabled: true,
+          isCustom: true,
+          query: clean,
+          items: [
+            mkItem(id + "-starter-1", id, "article", "Google News", "Live Topic", "2026-12-17", "Feed", "Latest coverage: " + clean, "Live Google News RSS search for " + clean + ". Tap Refresh anytime for fresh headlines.", gnewsWeb, true),
+            mkItem(id + "-starter-2", id, "video", "YouTube", "Queue", "2026-12-17", "Video", clean + ": Demos, Reviews & Deep Dives", "Curated YouTube video search for " + clean + ".", ytSearch, false)
+          ]
+        };
+      }
+
+      const VIDEO_POOL = [
+        { id: "vp-ai-1", secId: "ai", source: "YouTube · AI", dur: "09:40", title: "Next-Gen AI Agents: Real-Time Coding & Workflows", url: "https://www.youtube.com/results?search_query=AI+agent+coding+workflow+demo+2026" },
+        { id: "vp-ai-2", secId: "ai", source: "YouTube · AI", dur: "11:18", title: "Claude vs Gemini vs ChatGPT: Real Daily Assistant Test", url: "https://www.youtube.com/results?search_query=Claude+Gemini+ChatGPT+comparison+2026" },
+        { id: "vp-ai-3", secId: "ai", source: "YouTube · AI", dur: "13:05", title: "Running Local LLMs & Voice Assistants on Desktop GPUs", url: "https://www.youtube.com/results?search_query=local+LLM+voice+assistant+setup+2026" },
+        { id: "vp-ai-4", secId: "ai", source: "YouTube · AI", dur: "08:22", title: "Prompt Architecture for Reliable Multi-Step Automation", url: "https://www.youtube.com/results?search_query=AI+prompt+automation+practical+guide" },
+        { id: "vp-tech-1", secId: "tech", source: "YouTube · Tech", dur: "12:45", title: "Hardware Teardowns & Repairability Reviews (2026)", url: "https://www.youtube.com/results?search_query=hardware+teardown+repairability+review+2026" },
+        { id: "vp-tech-2", secId: "tech", source: "YouTube · Tech", dur: "10:30", title: "Desktop Silicon & NVMe Storage Real-World Benchmarks", url: "https://www.youtube.com/results?search_query=CPU+NVMe+SSD+benchmark+2026" },
+        { id: "vp-tech-3", secId: "tech", source: "YouTube · Tech", dur: "14:12", title: "Smart TV Telemetry & Home Network Privacy Hardening", url: "https://www.youtube.com/results?search_query=smart+TV+privacy+Pi-hole+home+network" },
+        { id: "vp-tech-4", secId: "tech", source: "YouTube · Tech", dur: "09:15", title: "ESP32 Shop Sensors & Practical DIY Electronics Builds", url: "https://www.youtube.com/results?search_query=ESP32+workshop+automation+sensor+build" },
+        { id: "vp-sci-1", secId: "science", source: "YouTube · Science", dur: "14:20", title: "Applied Physics, Acoustics & Metallurgy Explainers", url: "https://www.youtube.com/results?search_query=materials+science+acoustics+metallurgy+explained" },
+        { id: "vp-sci-2", secId: "science", source: "YouTube · Science", dur: "11:50", title: "Solid-State Battery Chemistry & Thermal Runaway Tests", url: "https://www.youtube.com/results?search_query=solid+state+battery+chemistry+explained+2026" },
+        { id: "vp-sci-3", secId: "science", source: "YouTube · Science", dur: "16:04", title: "Condensed Matter Physics & Quantum Optics in Plain English", url: "https://www.youtube.com/results?search_query=quantum+optics+condensed+matter+explained" },
+        { id: "vp-vik-1", secId: "vikings", source: "YouTube · NFL", dur: "11:05", title: "Vikings All-22: Brian Flores Simulated Pressure Packages", url: "https://www.youtube.com/results?search_query=Minnesota+Vikings+Brian+Flores+defense+film+breakdown" },
+        { id: "vp-vik-2", secId: "vikings", source: "YouTube · NFL", dur: "09:48", title: "Kevin O'Connell Offense: Justin Jefferson Route Concepts", url: "https://www.youtube.com/results?search_query=Justin+Jefferson+route+running+film+study" },
+        { id: "vp-vik-3", secId: "vikings", source: "YouTube · NFL", dur: "08:30", title: "Minnesota Vikings Weekly Highlights & Locker Room Mic'd Up", url: "https://www.youtube.com/results?search_query=Minnesota+Vikings+highlights+2026" },
+        { id: "vp-sh-1", secId: "smarthome", source: "YouTube · Smart Home", dur: "08:52", title: "Samsung Modes & Routines + Google Home Automations", url: "https://www.youtube.com/results?search_query=Samsung+Modes+and+Routines+Google+Home+automation" },
+        { id: "vp-sh-2", secId: "smarthome", source: "YouTube · Smart Home", dur: "10:14", title: "Local Matter-over-Thread Setup for Nest & Hue Lights", url: "https://www.youtube.com/results?search_query=Google+Home+Matter+Thread+local+control" },
+        { id: "vp-bbq-1", secId: "bbq", source: "YouTube · BBQ", dur: "16:30", title: "Central Texas Brisket Trim & Post Oak Fire Management", url: "https://www.youtube.com/results?search_query=Texas+brisket+trim+post+oak+offset+smoker" },
+        { id: "vp-bbq-2", secId: "bbq", source: "YouTube · BBQ", dur: "13:20", title: "Dino Beef Plate Ribs: Coarse S&P Bark & Cherry Smoke", url: "https://www.youtube.com/results?search_query=smoked+beef+plate+ribs+post+oak+cherry+wood" },
+        { id: "vp-bbq-3", secId: "bbq", source: "YouTube · BBQ", dur: "10:15", title: "Kettle Grill Snake Method & Long Insulated Brisket Rests", url: "https://www.youtube.com/results?search_query=brisket+long+rest+cooler+offset+smoker+tips" },
+        { id: "vp-aud-1", secId: "audio", source: "YouTube · Audio", dur: "15:10", title: "Pat Pattison Lyric Craft: Prosody & Rhyme Scale", url: "https://www.youtube.com/results?search_query=Pat+Pattison+songwriting+prosody+rhyme+scale" },
+        { id: "vp-aud-2", secId: "audio", source: "YouTube · Audio", dur: "11:42", title: "Acoustic Guitar & Vocal Mic Placement in Small Rooms", url: "https://www.youtube.com/results?search_query=acoustic+guitar+vocal+mic+placement+small+room" },
+        { id: "vp-aud-3", secId: "audio", source: "YouTube · Audio", dur: "09:18", title: "Songwriting Structure & AI Audio Stem Workflows", url: "https://www.youtube.com/results?search_query=songwriting+structure+AI+audio+production+tips" },
+        { id: "vp-wd-1", secId: "woodworking", source: "YouTube · Shop", dur: "13:08", title: "Router Template Jigs for Door Hinge Mortises & Latches", url: "https://www.youtube.com/results?search_query=custom+door+hinge+mortise+router+jig+woodworking" },
+        { id: "vp-wd-2", secId: "woodworking", source: "YouTube · Shop", dur: "18:20", title: "Building Solid-Core Exterior Doors & Hanging Heavy Slabs", url: "https://www.youtube.com/results?search_query=custom+solid+wood+door+build+shop+jig" },
+        { id: "vp-mov-1", secId: "movies", source: "YouTube · Film", dur: "14:55", title: "Cinematography, Blocking & Prestige TV Story Breakdowns", url: "https://www.youtube.com/results?search_query=cinematography+story+breakdown+video+essay+prestige+tv" },
+        { id: "vp-mov-2", secId: "movies", source: "YouTube · Film", dur: "12:10", title: "Anamorphic Lenses, Practical Lighting & Color Grading Craft", url: "https://www.youtube.com/results?search_query=cinematography+lighting+anamorphic+breakdown" }
       ];
 
       function mkItem(id, sectionId, type, source, date, isoDate, readTime, title, summary, url, isNew) {
@@ -1258,7 +1462,10 @@
           lastUpdated: null,
           sections: STARTER_SECTIONS.map(s => ({ ...s, items: s.items.map(i => ({ ...i })) })),
           customFeeds: DEFAULT_FEEDS.map(f => ({ ...f })),
-          bookmarks: []
+          bookmarks: [],
+          liked: [],
+          dismissed: [],
+          taste: { categories: {}, sources: {}, keywords: {} }
         };
       }
 
@@ -1272,6 +1479,15 @@
             const sv = (p.sections || []).find(x => x.id === ds.id);
             return sv ? { ...ds, enabled: sv.enabled !== false } : ds;
           });
+          if (Array.isArray(p.customSections)) {
+            p.customSections.forEach(cs => {
+              if (cs && cs.id && cs.title && !sections.some(x => x.id === cs.id)) {
+                const obj = makeCustomSectionObj(cs.id, cs.title);
+                obj.enabled = cs.enabled !== false;
+                sections.push(obj);
+              }
+            });
+          }
           if (p.liveBySec && typeof p.liveBySec === "object") {
             sections.forEach(sec => {
               const ex = p.liveBySec[sec.id];
@@ -1293,8 +1509,19 @@
             ttsRate: [1, 1.25, 1.5, 2].includes(p.ttsRate) ? p.ttsRate : 1,
             lastUpdated: p.lastUpdated || null,
             sections,
-            customFeeds: Array.isArray(p.customFeeds) && p.customFeeds.length ? p.customFeeds : def.customFeeds,
-            bookmarks: Array.isArray(p.bookmarks) ? p.bookmarks : []
+            customFeeds: (() => {
+              const list = Array.isArray(p.customFeeds) && p.customFeeds.length ? p.customFeeds : def.customFeeds;
+              if (!list.some(f => f.id === "rf-cnet" || /cnet\.com/i.test(f.url || ""))) {
+                list.unshift(def.customFeeds[0]);
+              }
+              return list;
+            })(),
+            bookmarks: Array.isArray(p.bookmarks) ? p.bookmarks : [],
+            liked: Array.isArray(p.liked) ? p.liked : [],
+            dismissed: Array.isArray(p.dismissed) ? p.dismissed : [],
+            taste: (p.taste && typeof p.taste === "object")
+              ? { categories: p.taste.categories || {}, sources: p.taste.sources || {}, keywords: p.taste.keywords || {} }
+              : { categories: {}, sources: {}, keywords: {} }
           };
         } catch (e) { return defaultState(); }
       }
@@ -1313,8 +1540,10 @@
             activeFlipIdx: state.activeFlipIdx, sortMode: state.sortMode,
             filterSaved: state.filterSaved, keepAwake: state.keepAwake,
             ttsRate: state.ttsRate, lastUpdated: state.lastUpdated,
-            sections: state.sections.map(s => ({ id: s.id, enabled: s.enabled })),
-            customFeeds: state.customFeeds, bookmarks: state.bookmarks, liveBySec
+            sections: state.sections.filter(s => !s.isCustom).map(s => ({ id: s.id, enabled: s.enabled })),
+            customSections: state.sections.filter(s => s.isCustom).map(s => ({ id: s.id, title: s.title, enabled: s.enabled })),
+            customFeeds: state.customFeeds, bookmarks: state.bookmarks,
+            liked: state.liked, dismissed: state.dismissed, taste: state.taste, liveBySec
           }));
         } catch (e) {}
       }
@@ -1325,7 +1554,10 @@
         bm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
         bmFill: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
         play: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
-        pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
+        pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+        thumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
+        thumbFill: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
+        close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
       };
 
       function esc(s) {
@@ -1333,11 +1565,85 @@
       }
 
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, onUndo) {
         const el = document.getElementById("toast");
-        el.textContent = msg; el.classList.add("show");
+        el.innerHTML = "";
+        const span = document.createElement("span");
+        span.textContent = msg;
+        el.appendChild(span);
+        if (typeof onUndo === "function") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "toast-undo";
+          btn.textContent = "Undo";
+          btn.addEventListener("click", () => {
+            clearTimeout(toastTimer);
+            el.classList.remove("show");
+            onUndo();
+          });
+          el.appendChild(btn);
+        }
+        el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+        toastTimer = setTimeout(() => el.classList.remove("show"), onUndo ? 4500 : 2500);
+      }
+
+      // ===== 100% Private On-Device Taste Engine (localStorage only) =====
+      const STOP_WORDS = new Set(["the","and","for","with","that","from","this","your","into","over","what","when","where","about","their","after","ahead","more","best","daily","news","desk","guide","notes","reviews","video","videos","real","time","how","why","new","top","all","out","via","you","are","its","has","have","not","but","can","who","our","one","two"]);
+      function extractKeywords(text) {
+        return String(text || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/)
+          .filter(w => w.length >= 4 && !STOP_WORDS.has(w) && !/^\d+$/.test(w))
+          .slice(0, 6);
+      }
+      function adjustScore(map, key, delta) {
+        if (!key) return;
+        const k = String(key).toLowerCase().trim();
+        if (!k) return;
+        map[k] = Math.max(-15, Math.min(25, (Number(map[k]) || 0) + delta));
+        if (Math.abs(map[k]) < 0.1) delete map[k];
+      }
+      function recordTaste(secId, source, title, weight) {
+        const t = state.taste;
+        if (secId) adjustScore(t.categories, secId, weight);
+        if (source) adjustScore(t.sources, source, weight * 0.9);
+        extractKeywords(title).forEach(kw => adjustScore(t.keywords, kw, weight * 0.7));
+        saveState();
+      }
+      function getTasteScore(secId, source, title) {
+        const t = state.taste;
+        let sc = (Number(t.categories[String(secId || "").toLowerCase()]) || 0) * 0.8;
+        sc += (Number(t.sources[String(source || "").toLowerCase()]) || 0) * 1.1;
+        extractKeywords(title).forEach(kw => { sc += (Number(t.keywords[kw]) || 0) * 0.7; });
+        return sc;
+      }
+      function isDismissed(id, url) {
+        return state.dismissed.includes(id) || (url && state.dismissed.includes(url));
+      }
+      function dismissItem(id, url, secId, source, title, isVideo) {
+        const keys = [id];
+        if (url && !isVideo) keys.push(url);
+        keys.forEach(k => { if (k && !state.dismissed.includes(k)) state.dismissed.push(k); });
+        recordTaste(secId, source, title, isVideo ? -1 : -2.2);
+        render();
+        showToast(isVideo ? "Video dismissed — refilled" : "Story dismissed", () => {
+          state.dismissed = state.dismissed.filter(k => !keys.includes(k));
+          recordTaste(secId, source, title, isVideo ? 1 : 2.2);
+          render();
+          showToast("Restored");
+        });
+      }
+      function toggleLike(id, secId, source, title) {
+        const idx = state.liked.indexOf(id);
+        if (idx >= 0) {
+          state.liked.splice(idx, 1);
+          recordTaste(secId, source, title, -3);
+          showToast("Removed Like");
+        } else {
+          state.liked.push(id);
+          recordTaste(secId, source, title, 3);
+          showToast("Liked — tuning your local feed");
+        }
+        render();
       }
 
       function applyTheme() {
@@ -1347,11 +1653,18 @@
       }
 
       function getEnabledSections() { return state.sections.filter(s => s.enabled); }
-      function sortItems(items) {
-        if (state.sortMode !== "newest") return items;
-        return [...items].sort((a, b) => {
-          if (a.starter !== b.starter) return a.starter ? 1 : -1;
-          return String(b.isoDate || "").localeCompare(String(a.isoDate || ""));
+      function sortItems(items, secId) {
+        const active = items.filter(i => !isDismissed(i.id, i.url));
+        if (state.sortMode === "newest") {
+          return [...active].sort((a, b) => {
+            if (a.starter !== b.starter) return a.starter ? 1 : -1;
+            return String(b.isoDate || "").localeCompare(String(a.isoDate || ""));
+          });
+        }
+        return [...active].sort((a, b) => {
+          const sb = getTasteScore(secId || b.sectionId, b.source, b.title);
+          const sa = getTasteScore(secId || a.sectionId, a.source, a.title);
+          return sb - sa;
         });
       }
 
@@ -1364,7 +1677,8 @@
           science: (byId.science || []).slice(),
           others: []
         };
-        const othersOrder = ["vikings", "smarthome", "bbq", "audio", "woodworking", "movies"];
+        const customIds = enabled.filter(s => s.isCustom).map(s => s.id);
+        const othersOrder = [...customIds, "vikings", "smarthome", "bbq", "audio", "woodworking", "movies"];
         let r = 0, more = true;
         while (more) {
           more = false;
@@ -1400,7 +1714,7 @@
         let list = [];
         if (state.filterSaved) {
           state.sections.forEach(sec => sec.items.forEach((item, idx) => {
-            if (state.bookmarks.includes(item.id)) list.push({ item, sec, idx });
+            if (state.bookmarks.includes(item.id) && !isDismissed(item.id, item.url)) list.push({ item, sec, idx });
           }));
         } else if (state.activeTab === "all") {
           list = buildAllMix(enabled);
@@ -1557,7 +1871,11 @@
         if (tts.currentId === id && tts.playing) { togglePlayPause(); return; }
         const entries = getCurrentEntries();
         const i = entries.findIndex(e => e.item.id === id);
-        if (i >= 0) { tts.queue = entries; speakAt(i); }
+        if (i >= 0) {
+          recordTaste(entries[i].sec.id, entries[i].item.source, entries[i].item.title, 2);
+          tts.queue = entries;
+          speakAt(i);
+        }
       }
 
       function shareStory(id) {
@@ -1567,6 +1885,7 @@
           if (it) { found = it; break; }
         }
         if (!found) return;
+        recordTaste(found.sectionId, found.source, found.title, 2);
         if (navigator.share) {
           navigator.share({ title: found.title, text: found.title + " — " + found.summary, url: found.url })
             .catch(err => { if (err && err.name !== "AbortError") copyText(found.title + "\n" + found.url, "Copied link!"); });
@@ -1590,9 +1909,18 @@
       }
 
       function toggleBookmark(id) {
+        let found = null;
+        for (const sec of state.sections) { const it = sec.items.find(x => x.id === id); if (it) { found = { item: it, sec }; break; } }
         const i = state.bookmarks.indexOf(id);
-        if (i >= 0) { state.bookmarks.splice(i, 1); showToast("Removed from Saved"); }
-        else { state.bookmarks.push(id); showToast("Saved for later"); }
+        if (i >= 0) {
+          state.bookmarks.splice(i, 1);
+          if (found) recordTaste(found.sec.id, found.item.source, found.item.title, -2);
+          showToast("Removed from Saved");
+        } else {
+          state.bookmarks.push(id);
+          if (found) recordTaste(found.sec.id, found.item.source, found.item.title, 2.5);
+          showToast("Saved for later");
+        }
         saveState(); render();
       }
 
@@ -1605,44 +1933,72 @@
         ).join("");
       }
 
+      function getVideoPoolForTab(enabled) {
+        const enabledIds = new Set(enabled.map(s => s.id));
+        const customVids = [];
+        enabled.forEach(sec => {
+          if (sec.isCustom) {
+            const q = sec.query || sec.title;
+            customVids.push(
+              { id: "vp-" + sec.id + "-1", secId: sec.id, source: "YouTube · " + sec.short, dur: "Live", title: q + ": Hands-On Demos & Reviews", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " review demo") },
+              { id: "vp-" + sec.id + "-2", secId: sec.id, source: "YouTube · " + sec.short, dur: "Live", title: q + ": Deep Dives & Tutorials", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " deep dive tutorial") }
+            );
+          }
+          sec.items.filter(i => i.type === "video" && !i.starter).forEach(it => {
+            customVids.push({ id: "vp-u-" + it.id, secId: sec.id, source: it.source, dur: "Video", title: it.title, url: it.url });
+          });
+        });
+
+        let pool = [...customVids, ...VIDEO_POOL.filter(v => enabledIds.has(v.secId))];
+        pool = pool.filter(v => !isDismissed(v.id, null));
+
+        if (state.activeTab !== "all") {
+          const matching = pool.filter(v => v.secId === state.activeTab);
+          const rest = pool.filter(v => v.secId !== state.activeTab);
+          pool = matching.length >= 4 ? matching : matching.concat(rest);
+        } else {
+          const baseOrder = { ai: 3, tech: 2.8, science: 2.4, vikings: 1.5, bbq: 1.4, woodworking: 1.3, audio: 1.2, smarthome: 1.1, movies: 1.0 };
+          pool.sort((a, b) => {
+            const sb = (baseOrder[b.secId] || 1.8) + getTasteScore(b.secId, b.source, b.title);
+            const sa = (baseOrder[a.secId] || 1.8) + getTasteScore(a.secId, a.source, a.title);
+            return sb - sa;
+          });
+        }
+        return pool;
+      }
+
       function renderVideoRow(enabled) {
         const secWrap = document.getElementById("video-section");
         const row = document.getElementById("video-row");
         if (state.filterSaved) { secWrap.style.display = "none"; return; }
         secWrap.style.display = "flex";
-        let videos = [];
-        if (state.activeTab === "all") {
-          enabled.forEach(sec => sec.items.filter(i => i.type === "video").forEach((item, idx) => videos.push({ item, sec, idx })));
-          // Prioritize AI & Tech videos first
-          const order = { ai: 0, tech: 1, science: 2, vikings: 3, bbq: 4, woodworking: 5, audio: 6, smarthome: 7, movies: 8 };
-          videos.sort((a, b) => (order[a.sec.id] ?? 9) - (order[b.sec.id] ?? 9));
-        } else {
-          const sec = enabled.find(s => s.id === state.activeTab);
-          if (sec) {
-            videos = sec.items.filter(i => i.type === "video").map((item, idx) => ({ item, sec, idx }));
-            if (videos.length < 2) {
-              // Supplement with featured articles styled as quick watch links if only 1 video
-              const extra = sec.items.filter(i => i.type !== "video").slice(0, 2 - videos.length).map((item, idx) => ({ item, sec, idx: idx + 1 }));
-              videos = videos.concat(extra);
-            }
-          }
-        }
+        const pool = getVideoPoolForTab(enabled);
         document.getElementById("wl-sub").textContent = state.activeTab === "all"
-          ? "Featured Videos"
-          : `${(enabled.find(s => s.id === state.activeTab) || {}).title || ""} Videos`;
+          ? `Featured Videos · ${pool.length} in queue`
+          : `${(enabled.find(s => s.id === state.activeTab) || {}).title || ""} Videos · ${pool.length} in queue`;
 
-        row.innerHTML = videos.slice(0, 6).map(({ item, sec, idx }) => {
-          const img = HERO_IMAGES[sec.id] || getCoverArt(sec.id, item.source, item.title, idx);
-          const dur = item.type === "video" && /\d/.test(item.date) ? item.date : "Queue";
+        if (!pool.length) {
+          row.innerHTML = `<div style="font-size:12px;color:var(--ink-soft);padding:10px 0;">All videos dismissed — restore them anytime in Settings → My Taste.</div>`;
+          return;
+        }
+        row.innerHTML = pool.slice(0, 8).map((v, idx) => {
+          const img = HERO_IMAGES[v.secId] || getCoverArt(v.secId, v.source, v.title, idx);
+          const liked = state.liked.includes(v.id);
           return `
-            <a class="video-card" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
-              <div class="video-thumb">
-                <img src="${img}" alt="${esc(item.title)}" loading="lazy" />
-                <div class="play-overlay"><span class="play-circle">${ICONS.play}</span></div>
-                <span class="dur-badge">${esc(dur)}</span>
+            <div class="video-card-wrap">
+              <a class="video-card-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}">
+                <div class="video-thumb">
+                  <img src="${img}" alt="${esc(v.title)}" loading="lazy" />
+                  <div class="play-overlay"><span class="play-circle">${ICONS.play}</span></div>
+                  <span class="dur-badge">${esc(v.dur)}</span>
+                </div>
+                <h3 class="video-card-title">${esc(v.title)}</h3>
+              </a>
+              <div class="video-card-bar">
+                <button type="button" class="v-mini-btn${liked ? " liked" : ""}" data-like-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}">${liked ? ICONS.thumbFill : ICONS.thumb} ${liked ? "Liked" : "Like"}</button>
+                <button type="button" class="v-mini-btn dismiss" data-dismiss-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}" title="Mark watched / dismiss">${ICONS.close} Watched</button>
               </div>
-              <h3 class="video-card-title">${esc(item.title)}</h3>
-            </a>
+            </div>
           `;
         }).join("");
       }
@@ -1650,6 +2006,7 @@
       function buildBentoCard(ent, isWide) {
         const { item, sec, idx } = ent;
         const saved = state.bookmarks.includes(item.id);
+        const liked = state.liked.includes(item.id);
         const playing = tts.currentId === item.id;
         const img = getImg(item, sec.id, idx);
         const fb = getCoverArt(sec.id, item.source, item.title, idx);
@@ -1658,27 +2015,32 @@
           : `${!item.starter ? '<span class="live-dot">LIVE</span>' : ''}${esc(sec.short.toUpperCase())}`;
 
         return `
-          <article class="bento-card${isWide ? " wide" : ""}${playing ? " is-playing" : ""}" data-card-id="${esc(item.id)}">
-            <a class="bento-media" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
+          <article class="bento-card${isWide ? " wide" : ""}${playing ? " is-playing" : ""}" data-card-id="${esc(item.id)}" data-swipe-dismiss="${esc(item.id)}" data-surl="${esc(item.url)}" data-ssec="${esc(sec.id)}" data-ssrc="${esc(item.source)}" data-stitle="${esc(item.title)}">
+            <a class="bento-media" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-open-story="${esc(item.id)}" data-open-sec="${esc(sec.id)}" data-open-src="${esc(item.source)}" data-open-title="${esc(item.title)}">
               <img src="${img}" data-fb="${fb}" alt="${esc(item.title)}" loading="lazy" />
             </a>
             <div class="bento-body">
               <div class="bento-eyebrow-row">
                 <span class="bento-eyebrow">${eyebrow}</span>
-                ${isWide ? "" : `<button type="button" class="act-icon-only${saved ? " active" : ""}" data-bm="${esc(item.id)}" aria-label="Save">${saved ? ICONS.bmFill : ICONS.bm}</button>`}
+                <div style="display:inline-flex;align-items:center;gap:2px;">
+                  ${isWide ? "" : `<button type="button" class="act-icon-only${saved ? " active" : ""}" data-bm="${esc(item.id)}" aria-label="Save">${saved ? ICONS.bmFill : ICONS.bm}</button>`}
+                  <button type="button" class="act-icon-only" data-dismiss-story="${esc(item.id)}" aria-label="Dismiss story" title="Not interested / Dismiss">${ICONS.close}</button>
+                </div>
               </div>
-              <h3 class="bento-title"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3>
+              <h3 class="bento-title"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-open-story="${esc(item.id)}" data-open-sec="${esc(sec.id)}" data-open-src="${esc(item.source)}" data-open-title="${esc(item.title)}">${esc(item.title)}</a></h3>
               ${isWide ? `<p class="bento-summary">${esc(item.summary)}</p>` : ""}
               <div class="bento-footer">
                 ${isWide ? `
                   <div class="bento-actions">
+                    <button type="button" class="act-btn${liked ? " active" : ""}" data-like-story="${esc(item.id)}">${liked ? ICONS.thumbFill : ICONS.thumb} Like</button>
                     <button type="button" class="act-btn${playing ? " active" : ""}" data-listen="${esc(item.id)}">${ICONS.listen} Listen</button>
                     <button type="button" class="act-btn" data-share="${esc(item.id)}">${ICONS.share} Share</button>
                     <button type="button" class="act-btn${saved ? " active" : ""}" data-bm="${esc(item.id)}">${saved ? ICONS.bmFill : ICONS.bm} Save</button>
                   </div>
                   <span class="source-by">${esc(item.source)}</span>
                 ` : `
-                  <div class="bento-actions" style="gap:6px;">
+                  <div class="bento-actions" style="gap:4px;">
+                    <button type="button" class="act-icon-only${liked ? " active" : ""}" data-like-story="${esc(item.id)}" aria-label="Like" title="Like">${liked ? ICONS.thumbFill : ICONS.thumb}</button>
                     <button type="button" class="act-icon-only${playing ? " active" : ""}" data-listen="${esc(item.id)}" aria-label="Listen" title="Listen">${ICONS.listen}</button>
                     <button type="button" class="act-icon-only" data-share="${esc(item.id)}" aria-label="Share" title="Share to Echo Reader">${ICONS.share}</button>
                   </div>
@@ -1698,6 +2060,7 @@
         // Rhythm: 1 wide hero, then pairs of 2 compact tiles, interleaving wide every 5 cards
         root.innerHTML = `<div class="bento-grid">${entries.map((ent, i) => buildBentoCard(ent, i % 5 === 0)).join("")}</div>`;
         attachFallbacks(root);
+        attachSwipeDismiss(root);
       }
 
       function renderFlipbook(entries, root) {
@@ -1746,21 +2109,49 @@
           const saved = state.bookmarks.includes(item.id);
           const playing = tts.currentId === item.id;
           return `
-            <div class="compact-row${playing ? " is-playing" : ""}" data-card-id="${esc(item.id)}">
+            <div class="compact-row${playing ? " is-playing" : ""}" data-card-id="${esc(item.id)}" data-swipe-dismiss="${esc(item.id)}" data-surl="${esc(item.url)}" data-ssec="${esc(sec.id)}" data-ssrc="${esc(item.source)}" data-stitle="${esc(item.title)}">
               <img class="compact-thumb" src="${getImg(item, sec.id, idx)}" data-fb="${getCoverArt(sec.id, item.source, item.title, idx)}" alt="" loading="lazy" />
               <div class="compact-main">
                 <div class="compact-meta">${esc(sec.short)} · ${esc(item.source)} · ${esc(item.date)}</div>
-                <h3 class="compact-title"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3>
+                <h3 class="compact-title"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-open-story="${esc(item.id)}" data-open-sec="${esc(sec.id)}" data-open-src="${esc(item.source)}" data-open-title="${esc(item.title)}">${esc(item.title)}</a></h3>
               </div>
-              <div class="compact-actions">
+              <div class="compact-actions" style="flex-direction:row;align-items:center;gap:2px;">
+                <button type="button" class="act-icon-only${state.liked.includes(item.id) ? " active" : ""}" data-like-story="${esc(item.id)}" aria-label="Like">${state.liked.includes(item.id) ? ICONS.thumbFill : ICONS.thumb}</button>
                 <button type="button" class="act-icon-only${playing ? " active" : ""}" data-listen="${esc(item.id)}" aria-label="Listen">${ICONS.listen}</button>
                 <button type="button" class="act-icon-only" data-share="${esc(item.id)}" aria-label="Share">${ICONS.share}</button>
                 <button type="button" class="act-icon-only${saved ? " active" : ""}" data-bm="${esc(item.id)}" aria-label="Save">${saved ? ICONS.bmFill : ICONS.bm}</button>
+                <button type="button" class="act-icon-only" data-dismiss-story="${esc(item.id)}" aria-label="Dismiss">${ICONS.close}</button>
               </div>
             </div>
           `;
         }).join("")}</div>`;
         attachFallbacks(root);
+        attachSwipeDismiss(root);
+      }
+
+      function attachSwipeDismiss(root) {
+        if (state.layout === "flipbook") return;
+        root.querySelectorAll("[data-swipe-dismiss]").forEach(card => {
+          let sx = 0, sy = 0, tracking = false;
+          card.addEventListener("touchstart", e => {
+            if (e.touches.length !== 1) return;
+            sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+          }, { passive: true });
+          card.addEventListener("touchend", e => {
+            if (!tracking) return; tracking = false;
+            const dx = e.changedTouches[0].clientX - sx;
+            const dy = e.changedTouches[0].clientY - sy;
+            if (dx < -85 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+              card.classList.add("swipe-dismissing");
+              const id = card.getAttribute("data-swipe-dismiss");
+              const url = card.getAttribute("data-surl");
+              const secId = card.getAttribute("data-ssec");
+              const src = card.getAttribute("data-ssrc");
+              const title = card.getAttribute("data-stitle");
+              setTimeout(() => dismissItem(id, url, secId, src, title, false), 190);
+            }
+          }, { passive: true });
+        });
       }
 
       function render() {
@@ -1770,7 +2161,7 @@
         renderVideoRow(enabled);
         document.getElementById("saved-count").textContent = state.bookmarks.length;
         document.getElementById("saved-filter-btn").classList.toggle("active", state.filterSaved);
-        document.getElementById("sort-toggle-btn").textContent = state.sortMode === "newest" ? "Newest" : "Curated";
+        document.getElementById("sort-toggle-btn").textContent = state.sortMode === "newest" ? "Newest" : "For You";
         document.getElementById("updated-time-label").textContent = state.lastUpdated ? `Updated ${state.lastUpdated}` : "Starter + Live RSS";
         document.querySelectorAll("[data-layout]").forEach(b => b.classList.toggle("active", b.getAttribute("data-layout") === state.layout));
 
@@ -1787,7 +2178,13 @@
       let refreshing = false;
       async function refreshRSS(silent) {
         if (refreshing) return;
-        const feeds = state.customFeeds.filter(f => f.type === "rss" && /^https:\/\//i.test(f.url));
+        const customCatFeeds = state.sections
+          .filter(s => s.isCustom && s.enabled)
+          .map(s => ({ id: "cat-" + s.id, title: s.title + " News", type: "rss", sectionId: s.id, url: buildGoogleNewsRss(s.query || s.title) }));
+        const feeds = [
+          ...customCatFeeds,
+          ...state.customFeeds.filter(f => f.type === "rss" && /^https:\/\//i.test(f.url))
+        ];
         if (!feeds.length) return;
         refreshing = true;
         const btn = document.getElementById("refresh-all-btn");
@@ -1834,8 +2231,14 @@
       function renderModal() {
         document.getElementById("section-toggles-list").innerHTML = state.sections.map(sec => `
           <div class="toggle-row">
-            <div><div style="font-size:13px;font-weight:700;">${esc(sec.title)} (${sec.items.length})</div><div style="font-size:11px;color:var(--ink-soft);">${esc(sec.subtitle)}</div></div>
-            <label class="switch"><input type="checkbox" data-toggle-sec="${esc(sec.id)}" ${sec.enabled ? "checked" : ""} /><span class="slider"></span></label>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:13px;font-weight:700;">${esc(sec.title)} (${sec.items.length})${sec.isCustom ? ' <span style="font-size:10px;color:var(--accent);font-family:var(--font-mono);margin-left:4px;">CUSTOM</span>' : ''}</div>
+              <div style="font-size:11px;color:var(--ink-soft);">${esc(sec.subtitle)}</div>
+            </div>
+            <div style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0;">
+              ${sec.isCustom ? `<button type="button" class="btn-ghost" data-del-cat="${esc(sec.id)}" aria-label="Delete ${esc(sec.title)}" style="padding:4px 9px;font-size:11px;color:#f87171;border-color:rgba(248,113,113,0.4);">Delete</button>` : ''}
+              <label class="switch"><input type="checkbox" data-toggle-sec="${esc(sec.id)}" ${sec.enabled ? "checked" : ""} /><span class="slider"></span></label>
+            </div>
           </div>
         `).join("");
         document.getElementById("feed-section-select").innerHTML = state.sections.map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join("");
@@ -1844,6 +2247,34 @@
           return `<div class="feed-row"><div style="min-width:0;flex:1;"><strong>${esc(cf.title)}</strong> · ${esc(sec ? sec.short : cf.sectionId)}<div class="url">${esc(cf.url)}</div></div><button type="button" class="btn-ghost" data-rm-feed="${esc(cf.id)}" style="padding:4px 9px;font-size:11px;">Remove</button></div>`;
         }).join("");
         document.querySelectorAll(".modal-panel [data-layout]").forEach(b => b.classList.toggle("active", b.getAttribute("data-layout") === state.layout));
+        renderTasteModal();
+      }
+
+      function renderTasteModal() {
+        const pos = [];
+        const neg = [];
+        const pushEntries = (map, label) => {
+          Object.entries(map || {}).forEach(([k, v]) => {
+            if (v >= 1.2) pos.push({ text: k, score: v });
+            else if (v <= -1.2) neg.push({ text: k, score: v });
+          });
+        };
+        pushEntries(state.taste.categories);
+        pushEntries(state.taste.sources);
+        pushEntries(state.taste.keywords);
+        pos.sort((a, b) => b.score - a.score);
+        neg.sort((a, b) => a.score - b.score);
+
+        const bEl = document.getElementById("taste-boosted-list");
+        const mEl = document.getElementById("taste-muted-list");
+        if (bEl) bEl.innerHTML = pos.length
+          ? pos.slice(0, 12).map(x => `<span class="taste-chip pos">+ ${esc(x.text)}</span>`).join("")
+          : `<span style="font-size:12px;color:var(--ink-soft);">Like, save, listen, or share stories to train your local mix.</span>`;
+        if (mEl) mEl.innerHTML = neg.length
+          ? neg.slice(0, 12).map(x => `<span class="taste-chip neg">− ${esc(x.text)}</span>`).join("")
+          : `<span style="font-size:12px;color:var(--ink-soft);">Nothing muted yet. Dismiss or swipe away stories to downrank them.</span>`;
+        const stEl = document.getElementById("taste-stats-label");
+        if (stEl) stEl.textContent = `${state.liked.length} liked · ${state.dismissed.length} dismissed`;
       }
 
       // ===== Events =====
@@ -1877,7 +2308,7 @@
       });
       document.getElementById("sort-toggle-btn").addEventListener("click", () => {
         state.sortMode = state.sortMode === "newest" ? "curated" : "newest";
-        saveState(); render(); showToast("Sorted: " + (state.sortMode === "newest" ? "Newest" : "Curated"));
+        saveState(); render(); showToast("Sorted: " + (state.sortMode === "newest" ? "Newest" : "For You"));
       });
       document.getElementById("saved-filter-btn").addEventListener("click", () => {
         state.filterSaved = !state.filterSaved; saveState(); render();
@@ -1891,6 +2322,38 @@
         if (ls) { listenStory(ls.getAttribute("data-listen")); return; }
         const sh = e.target.closest("[data-share]");
         if (sh) { shareStory(sh.getAttribute("data-share")); return; }
+        const lkS = e.target.closest("[data-like-story]");
+        if (lkS) {
+          const id = lkS.getAttribute("data-like-story");
+          for (const sec of state.sections) {
+            const it = sec.items.find(x => x.id === id);
+            if (it) { toggleLike(id, sec.id, it.source, it.title); return; }
+          }
+          return;
+        }
+        const dmS = e.target.closest("[data-dismiss-story]");
+        if (dmS) {
+          const id = dmS.getAttribute("data-dismiss-story");
+          for (const sec of state.sections) {
+            const it = sec.items.find(x => x.id === id);
+            if (it) { dismissItem(id, it.url, sec.id, it.source, it.title, false); return; }
+          }
+          return;
+        }
+        const lkV = e.target.closest("[data-like-vid]");
+        if (lkV) {
+          toggleLike(lkV.getAttribute("data-like-vid"), lkV.getAttribute("data-vsec"), lkV.getAttribute("data-vsrc"), lkV.getAttribute("data-vtitle"));
+          return;
+        }
+        const dmV = e.target.closest("[data-dismiss-vid]");
+        if (dmV) {
+          dismissItem(dmV.getAttribute("data-dismiss-vid"), null, dmV.getAttribute("data-vsec"), dmV.getAttribute("data-vsrc"), dmV.getAttribute("data-vtitle"), true);
+          return;
+        }
+        const op = e.target.closest("[data-open-story],[data-open-vid]");
+        if (op) {
+          recordTaste(op.getAttribute("data-open-sec"), op.getAttribute("data-open-src"), op.getAttribute("data-open-title"), 1.5);
+        }
         const cp = e.target.closest("[data-copy-target]");
         if (cp) { const el = document.getElementById(cp.getAttribute("data-copy-target")); if (el) copyText(el.textContent.trim(), "Copied!"); }
       });
@@ -1926,19 +2389,50 @@
         const sec = state.sections.find(s => s.id === cb.getAttribute("data-toggle-sec"));
         if (sec) { sec.enabled = cb.checked; saveState(); render(); }
       });
+      document.getElementById("add-category-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const inp = document.getElementById("cat-name-input");
+        const name = inp.value.trim();
+        if (!name) return;
+        const slug = "custom-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Date.now().toString(36).slice(-3);
+        const newSec = makeCustomSectionObj(slug, name);
+        state.sections.push(newSec);
+        state.activeTab = slug;
+        state.filterSaved = false;
+        inp.value = "";
+        saveState(); renderModal(); render();
+        showToast("Added tab: " + name);
+        refreshRSS(true);
+      });
+
+      document.getElementById("section-toggles-list").addEventListener("click", e => {
+        const del = e.target.closest("[data-del-cat]");
+        if (!del) return;
+        const id = del.getAttribute("data-del-cat");
+        const target = state.sections.find(x => x.id === id && x.isCustom);
+        if (!target) return;
+        state.sections = state.sections.filter(x => x.id !== id);
+        state.customFeeds = state.customFeeds.filter(f => f.sectionId !== id);
+        if (state.activeTab === id) state.activeTab = "all";
+        saveState(); renderModal(); render();
+        showToast("Deleted category: " + target.title);
+      });
+
       document.getElementById("add-feed-form").addEventListener("submit", e => {
         e.preventDefault();
         const title = document.getElementById("feed-title-input").value.trim();
         const type = document.getElementById("feed-type-select").value;
         const sectionId = document.getElementById("feed-section-select").value;
-        const url = document.getElementById("feed-url-input").value.trim();
-        if (!title || !url) return;
+        const rawUrl = document.getElementById("feed-url-input").value.trim();
+        if (!title || !rawUrl) return;
+        const url = normalizeFeedUrl(rawUrl, title, type);
         state.customFeeds.push({ id: "cf-" + Date.now(), title, type, sectionId, url });
         if (type !== "rss") {
           const sec = state.sections.find(s => s.id === sectionId);
-          if (sec) sec.items.unshift({ id: "user-" + Date.now(), sectionId, type: type === "youtube" ? "video" : "article", source: "Custom", date: "New", isoDate: "2026-12-16", readTime: type === "youtube" ? "Video" : "Link", title, summary: "Added in Settings & Feeds.", url, starter: false, isNew: true, img: null });
+          if (sec) sec.items.unshift({ id: "user-" + Date.now(), sectionId, type: type === "youtube" ? "video" : "article", source: "Custom", date: "New", isoDate: "2026-12-17", readTime: type === "youtube" ? "Video" : "Link", title, summary: "Added in Settings & Feeds.", url, starter: false, isNew: true, img: null });
         }
         e.target.reset(); saveState(); renderModal(); render(); showToast("Added " + title);
+        if (type === "rss") refreshRSS(false);
       });
       document.getElementById("custom-feeds-list").addEventListener("click", e => {
         const rm = e.target.closest("[data-rm-feed]");
@@ -1947,6 +2441,17 @@
         saveState(); renderModal(); render(); showToast("Removed feed");
       });
       document.getElementById("refresh-rss-btn").addEventListener("click", () => refreshRSS(false));
+      document.getElementById("restore-dismissed-btn").addEventListener("click", () => {
+        state.dismissed = [];
+        saveState(); renderModal(); render();
+        showToast("All dismissed stories & videos restored");
+      });
+      document.getElementById("reset-taste-btn").addEventListener("click", () => {
+        state.liked = [];
+        state.taste = { categories: {}, sources: {}, keywords: {} };
+        saveState(); renderModal(); render();
+        showToast("On-device taste learning reset");
+      });
       document.getElementById("download-html-btn").addEventListener("click", () => {
         const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
         const blob = new Blob([html], { type: "text/html;charset=utf-8" });

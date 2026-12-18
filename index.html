@@ -3601,8 +3601,12 @@
         document.getElementById("search-bar-wrap").classList.remove("open"); render();
       });
       document.getElementById("refresh-all-btn").addEventListener("click", async () => {
-        await Promise.allSettled([refreshRSS(false), pullFreshYouTubeVideos(true)]);
-        showToast("Rotated 10 fresh videos to the top");
+        const [, vidRes] = await Promise.allSettled([refreshRSS(false), pullFreshYouTubeVideos(true)]);
+        if (vidRes.status === "fulfilled" && vidRes.value) {
+          showToast(formatVideoRefreshToast(vidRes.value));
+        } else {
+          showToast("Checked feeds · Video refresh temporarily unavailable");
+        }
       });
       document.getElementById("open-manage-btn").addEventListener("click", () => { renderModal(); document.getElementById("manage-modal").classList.add("open"); });
       document.getElementById("close-manage-btn").addEventListener("click", () => document.getElementById("manage-modal").classList.remove("open"));
@@ -3826,13 +3830,43 @@
 
       // ===== Full Video Queue Drawer & Pull Fresh Videos =====
       const YT_CHANNEL_FEEDS = [
+        // Tech (7 active channels)
+        { secId: "tech", name: "The Verge", chId: "UCddiUEpeqJcYeBxX1IVBKvQ" },
+        { secId: "tech", name: "CNET", chId: "UCOmcA3f_RrH6b9NmcNa4tdg" },
+        { secId: "tech", name: "MKBHD", chId: "UCBJycsmduvYEL83R_U4JriQ" },
+        { secId: "tech", name: "Dave2D", chId: "UCVYamHliCI9rw1tHR1xbkfw" },
+        { secId: "tech", name: "Linus Tech Tips", chId: "UCXuqSBlHAE6Xw-yeJA0Tunw" },
+        { secId: "tech", name: "Mrwhosetheboss", chId: "UCMiJRAwDNSNzuYeN2uWa0pA" },
         { secId: "tech", name: "JerryRigEverything", chId: "UCWFKCr40YwOZQx8FHU_ZqqQ" },
+        // AI Assistants (4 active channels)
+        { secId: "ai", name: "Kevin Stratvert", chId: "UCfJT_eYDTmDE-ovKaxVE1ig" },
+        { secId: "ai", name: "Matt Wolfe", chId: "UChpleBmo18P08aKCIgti38g" },
+        { secId: "ai", name: "AI Explained", chId: "UCNJ1Ymd5yFuUPtn21xtRbbw" },
         { secId: "ai", name: "Teacher's Tech", chId: "UCO66zvpQorlNfs_7hFCfmaw" },
+        // Science (2 channels)
         { secId: "science", name: "Veritasium", chId: "UCHnyfMqiRRG1u-2MsSQLbXA" },
-        { secId: "vikings", name: "TheFootballFreak", chId: "UCWCdAy80pOCKZ0yZ3Yjc7Xw" },
+        { secId: "science", name: "Two Minute Papers", chId: "UCbfYPyITQ-7l4upoX8nvctg" },
+        // Smart Home & Samsung (2 channels)
         { secId: "smarthome", name: "Smart Home Solver", chId: "UCwOBG77Tm8cE24FPxHb_abw" },
+        { secId: "smarthome", name: "Samsung US", chId: "UCnEdfCdbxJJ9ouWKLSRCRRw" },
+        // Vikings & NFL (3 channels)
+        { secId: "vikings", name: "Minnesota Vikings", chId: "UCcsw_KrB_wg5lQ5nXWR_LFA" },
+        { secId: "vikings", name: "TheFootballFreak", chId: "UCWCdAy80pOCKZ0yZ3Yjc7Xw" },
+        { secId: "vikings", name: "NFL", chId: "UCDVYQ4Zhbm3S2dlz7P1GBDg" },
+        // BBQ & Smoker (3 channels)
         { secId: "bbq", name: "Mad Scientist BBQ", chId: "UCselvHbb5ah0sEqZrFa-7nA" },
-        { secId: "wood", name: "Bourbon Moth", chId: "UCQ_bmgSrYsQS0LboA_tZpEw" }
+        { secId: "bbq", name: "Meat Church BBQ", chId: "UCPjkdaqksNWgA63aZfQ2bAQ" },
+        { secId: "bbq", name: "Chuds BBQ", chId: "UCsLTjOX249AJsrl9iJh4CSw" },
+        // Songwriting & Audio (2 channels)
+        { secId: "audio", name: "Rick Beato", chId: "UCJquYOG5EL82sKTfH9aMA9Q" },
+        { secId: "audio", name: "Andrew Huang", chId: "UCdcemy56JtVTrsFIOoqvV8g" },
+        // Woodworking & Shop (3 channels)
+        { secId: "wood", name: "Bourbon Moth", chId: "UCQ_bmgSrYsQS0LboA_tZpEw" },
+        { secId: "wood", name: "Steve Ramsey", chId: "UCBB7sYb14uBtk8UqSQYc9-w" },
+        { secId: "wood", name: "Fix This Build That", chId: "UCHYSw4XKO_q1GaChw5pxa-w" },
+        // Movies & Prestige TV (2 channels)
+        { secId: "movies", name: "Nerdwriter1", chId: "UCJkMlOu7faDgqh4PfzbpLdg" },
+        { secId: "movies", name: "Thomas Flight", chId: "UCUyvQV2JsICeLZP4c_h40kA" }
       ];
 
       function renderQueueModal() {
@@ -3918,47 +3952,151 @@
         return Math.min(10, totalAvail);
       }
 
-      async function pullFreshYouTubeVideos(rotateNow) {
-        let added = 0;
-        const existingIds = new Set([...(state.liveVideos || []), ...VIDEO_POOL].map(v => v.ytId));
-        await Promise.allSettled(YT_CHANNEL_FEEDS.map(async ch => {
-          try {
-            const rss = `https://www.youtube.com/feeds/videos.xml?channel_id=${ch.chId}`;
-            const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss));
-            if (!res.ok) return;
+      let pullingFreshVideos = false;
+
+      function formatVideoRefreshToast(res) {
+        if (!res) return "Checked feeds · 0 newer uploads";
+        const { added = 0, rotated = 0, failed = 0, total = 0 } = res;
+        if (total > 0 && failed >= total && added === 0) {
+          return `${failed} video feeds unreachable — try again shortly`;
+        }
+        const parts = [];
+        if (added > 0) parts.push(`Added ${added} new video${added === 1 ? "" : "s"}`);
+        else parts.push("Checked feeds · 0 newer uploads");
+        if (rotated > 0) parts.push(`Rotated top ${rotated}`);
+        if (failed > 0) parts.push(`${failed} unreachable`);
+        return parts.join(" · ");
+      }
+
+      async function fetchWithTimeout(url, timeoutMs = 8000) {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const t = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+        try {
+          return await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+        } finally {
+          if (t) clearTimeout(t);
+        }
+      }
+
+      function parseYouTubeAtomXml(xmlText, fallbackAuthor) {
+        if (!xmlText || !xmlText.includes("<entry")) return [];
+        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+        if (doc.querySelector("parsererror")) return [];
+        const entries = Array.from(doc.querySelectorAll("entry"));
+        return entries.map(entry => {
+          const ytIdNode = entry.getElementsByTagName("yt:videoId")[0] || entry.getElementsByTagNameNS("http://www.youtube.com/xml/schemas/2015", "videoId")[0];
+          const linkEl = entry.querySelector("link[href]");
+          const linkHref = linkEl ? linkEl.getAttribute("href") : "";
+          const idNode = entry.querySelector("id");
+          const rawId = idNode ? idNode.textContent : "";
+          const ytId = (ytIdNode && ytIdNode.textContent ? ytIdNode.textContent.trim() : "")
+            || extractYouTubeId(linkHref)
+            || (rawId.includes("yt:video:") ? rawId.split("yt:video:").pop().trim() : "");
+          const titleNode = entry.querySelector("title");
+          const pubNode = entry.querySelector("published") || entry.querySelector("updated");
+          const authorNode = entry.querySelector("author > name");
+          return {
+            ytId,
+            title: titleNode ? String(titleNode.textContent || "").trim() : "",
+            pubDate: pubNode ? String(pubNode.textContent || "").trim() : "",
+            author: authorNode ? String(authorNode.textContent || "").trim() : (fallbackAuthor || "")
+          };
+        }).filter(e => e.ytId && e.title);
+      }
+
+      async function fetchYouTubeChannelEntries(ch) {
+        const rss = `https://www.youtube.com/feeds/videos.xml?channel_id=${ch.chId}`;
+        // Primary: api.rss2json.com
+        try {
+          const res = await fetchWithTimeout("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss), 7500);
+          if (res.ok) {
             const data = await res.json();
-            if (data.status !== "ok" || !Array.isArray(data.items)) return;
-            data.items.slice(0, 3).forEach(it => {
-              const title = String(it.title || "").trim();
-              if (!title || /\bnasa\b/i.test(title) || /\bwebb telescope\b/i.test(title)) return;
-              const ytId = extractYouTubeId(it.link);
-              if (!ytId || existingIds.has(ytId)) return;
-              existingIds.add(ytId);
-              state.liveVideos.unshift({
-                id: "yt-live-" + ytId, secId: ch.secId, ytId, source: ch.name,
-                dur: "New", pubDate: String(it.pubDate || "").trim(), title,
-                url: `https://www.youtube.com/watch?v=${ytId}`
+            if (data && data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
+              const items = data.items.slice(0, 15).map(it => ({
+                ytId: extractYouTubeId(it.link),
+                title: String(it.title || "").trim(),
+                pubDate: String(it.pubDate || "").trim(),
+                author: String(it.author || ch.name || "").trim()
+              })).filter(e => e.ytId && e.title);
+              if (items.length > 0) return { ok: true, items };
+            }
+          }
+        } catch (e) {}
+        // Fallback: api.allorigins.win raw Atom XML + DOMParser
+        try {
+          const res = await fetchWithTimeout("https://api.allorigins.win/raw?url=" + encodeURIComponent(rss), 9000);
+          if (res.ok) {
+            const xml = await res.text();
+            const parsed = parseYouTubeAtomXml(xml, ch.name).slice(0, 15);
+            if (parsed.length > 0) return { ok: true, items: parsed };
+          }
+        } catch (e) {}
+        return { ok: false, items: [] };
+      }
+
+      async function pullFreshYouTubeVideos(rotateNow) {
+        if (pullingFreshVideos) return { added: 0, rotated: 0, failed: 0, total: YT_CHANNEL_FEEDS.length };
+        pullingFreshVideos = true;
+        let added = 0;
+        let failed = 0;
+        const total = YT_CHANNEL_FEEDS.length;
+        try {
+          const existingIds = new Set([...(state.liveVideos || []), ...VIDEO_POOL].map(v => v.ytId).filter(Boolean));
+          const BATCH_SIZE = 4;
+          for (let i = 0; i < YT_CHANNEL_FEEDS.length; i += BATCH_SIZE) {
+            const batch = YT_CHANNEL_FEEDS.slice(i, i + BATCH_SIZE);
+            const results = await Promise.allSettled(batch.map(ch => fetchYouTubeChannelEntries(ch)));
+            results.forEach((r, idx) => {
+              const ch = batch[idx];
+              if (r.status !== "fulfilled" || !r.value || !r.value.ok) {
+                failed++;
+                return;
+              }
+              r.value.items.slice(0, 15).forEach(it => {
+                const title = String(it.title || "").trim();
+                if (!title || /\bnasa\b/i.test(title) || /\bwebb telescope\b/i.test(title)) return;
+                const ytId = it.ytId;
+                const vidId = "yt-live-" + ytId;
+                if (!ytId || existingIds.has(ytId)) return;
+                if (typeof isDismissed === "function" && (isDismissed(vidId, null) || isDismissed(ytId, null))) return;
+                const srcName = it.author || ch.name;
+                if (typeof isSourceMuted === "function" && isSourceMuted(srcName)) return;
+                if (typeof isSourceMuted === "function" && isSourceMuted(ch.name)) return;
+                existingIds.add(ytId);
+                state.liveVideos.unshift({
+                  id: vidId, secId: ch.secId, ytId, source: ch.name,
+                  dur: "New", pubDate: String(it.pubDate || "").trim(), title,
+                  url: `https://www.youtube.com/watch?v=${ytId}`
+                });
+                added++;
               });
-              added++;
             });
-          } catch (e) {}
-        }));
-        const rotated = rotateNow ? rotateTopVideos() : 0;
-        saveState();
-        render();
-        if (document.getElementById("queue-modal").classList.contains("open")) renderQueueModal();
-        return { added, rotated };
+            if (i + BATCH_SIZE < YT_CHANNEL_FEEDS.length) {
+              await new Promise(resolve => setTimeout(resolve, 350));
+            }
+          }
+          // Keep liveVideos sorted strictly newest-first
+          if (Array.isArray(state.liveVideos) && state.liveVideos.length > 1) {
+            state.liveVideos.sort((a, b) => (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0));
+          }
+          const rotated = rotateNow ? rotateTopVideos() : 0;
+          saveState();
+          render();
+          if (document.getElementById("queue-modal").classList.contains("open")) renderQueueModal();
+          return { added, rotated, failed, total };
+        } finally {
+          pullingFreshVideos = false;
+        }
       }
 
       document.getElementById("pull-fresh-vids-btn").addEventListener("click", async () => {
         const btn = document.getElementById("pull-fresh-vids-btn");
         btn.disabled = true;
         btn.textContent = "Pulling…";
-        const { added, rotated } = await pullFreshYouTubeVideos(true);
+        const res = await pullFreshYouTubeVideos(true);
         btn.disabled = false;
         btn.textContent = "Pull Fresh Videos";
-        if (added > 0) showToast(`Added ${added} new + rotated ${rotated} fresh videos to the top`);
-        else showToast(`Rotated ${rotated} fresh videos to the top`);
+        showToast(formatVideoRefreshToast(res));
       });
 
       // ===== Export / Import Backup (Settings -> My Taste) =====

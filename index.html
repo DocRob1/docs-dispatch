@@ -368,37 +368,161 @@
       text-decoration: none;
       color: inherit;
     }
-    .video-dismiss-x {
+    .v-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .v-menu-pop {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 6;
+      right: 0;
+      bottom: calc(100% + 6px);
+      min-width: 178px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.62);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .v-menu-pop.open { display: flex; }
+    .v-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .v-menu-item:hover,
+    .v-menu-item:active {
+      background: var(--surface-pill);
+    }
+    .v-menu-item svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+    }
+    /* Inline YouTube Player Modal */
+    .yt-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .yt-modal-backdrop.open { display: flex; }
+    .yt-modal {
+      width: 100%;
+      max-width: 760px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+    }
+    .yt-modal-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .yt-modal-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .yt-modal-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .yt-modal-src {
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .yt-modal-close {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      background: rgba(0, 0, 0, 0.80);
-      color: #ffffff;
-      display: flex;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-pill);
+      color: var(--ink);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.58);
-      transition: transform 0.12s ease, background 0.15s ease;
+      flex-shrink: 0;
     }
-    .video-dismiss-x:hover,
-    .video-dismiss-x:active {
-      background: rgba(220, 38, 38, 0.92);
-      border-color: rgba(255, 255, 255, 0.58);
-      transform: scale(1.06);
+    .yt-modal-close svg { width: 16px; height: 16px; }
+    .yt-embed-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
     }
-    .video-dismiss-x svg {
-      width: 16px;
-      height: 16px;
-      stroke-width: 2.5;
+    .yt-embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
+    .yt-modal-ftr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-elev);
+    }
+    .yt-modal-note {
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+    .yt-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .yt-open-btn:hover { background: #ef4444; }
     .video-card-bar {
       display: flex;
       align-items: center;
@@ -412,7 +536,7 @@
       gap: 4px;
       min-width: 30px;
       height: 28px;
-      padding: 0 8px;
+      padding: 0 7px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--surface-pill);
@@ -1033,6 +1157,9 @@
           <button type="button" class="hdr-icon-btn" id="refresh-all-btn" aria-label="Refresh live RSS feeds" title="Refresh all RSS feeds">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </button>
+          <button type="button" class="hdr-icon-btn" id="fullscreen-btn" aria-label="Toggle Fullscreen" title="Toggle Fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
           <button type="button" class="hdr-icon-btn" id="open-manage-btn" aria-label="Settings and Manage Feeds" title="Settings &amp; Feeds">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
@@ -1229,6 +1356,27 @@
             </ol>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="yt-modal-backdrop" id="yt-modal" role="dialog" aria-modal="true" aria-labelledby="yt-modal-title">
+    <div class="yt-modal">
+      <div class="yt-modal-hdr">
+        <div class="yt-modal-meta">
+          <h3 class="yt-modal-title" id="yt-modal-title">Video</h3>
+          <div class="yt-modal-src" id="yt-modal-src">YouTube</div>
+        </div>
+        <button type="button" class="yt-modal-close" id="yt-modal-close" aria-label="Close video player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="yt-embed-wrap">
+        <iframe id="yt-embed-frame" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="yt-modal-ftr">
+        <span class="yt-modal-note">If playback is restricted by the channel, open directly in YouTube.</span>
+        <a class="yt-open-btn" id="yt-open-external" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Open in YouTube App ↗</a>
       </div>
     </div>
   </div>
@@ -1678,6 +1826,10 @@
         pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
         thumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
         thumbFill: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
+        dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+        ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+        fsEnter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+        fsExit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
         thumbDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>',
         close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
       };
@@ -1806,45 +1958,85 @@
         });
       }
 
+      function hasRealPhoto(item) {
+        return Boolean(item && item.img && /^https:\/\//i.test(item.img));
+      }
+
       function buildAllMix(enabled) {
         const byId = {};
-        enabled.forEach(s => { byId[s.id] = sortItems(s.items).map((item, idx) => ({ item, sec: s, idx })); });
+        enabled.forEach(s => {
+          const sorted = sortItems(s.items).map((item, idx) => ({ item, sec: s, idx }));
+          // Within each section, gently float real-photo cards ahead of imageless text-only cards
+          sorted.sort((a, b) => {
+            const pa = hasRealPhoto(a.item) ? 1 : 0;
+            const pb = hasRealPhoto(b.item) ? 1 : 0;
+            if (pa !== pb) return pb - pa;
+            return 0;
+          });
+          byId[s.id] = sorted;
+        });
+
         const buckets = {
           tech: (byId.tech || []).slice(),
           ai: (byId.ai || []).slice(),
           science: (byId.science || []).slice(),
           others: []
         };
-        const customIds = enabled.filter(s => s.isCustom).map(s => s.id);
-        const othersOrder = [...customIds, "vikings", "smarthome", "bbq", "audio", "woodworking", "movies"];
+
+        // Built-in non-core sections first (never let custom topics crowd out Vikings, Smart Home, BBQ, etc.)
+        const coreIds = new Set(["tech", "ai", "science"]);
+        const builtInOthers = enabled.filter(s => !s.isCustom && !coreIds.has(s.id)).map(s => s.id);
         let r = 0, more = true;
         while (more) {
           more = false;
-          othersOrder.forEach(id => {
+          builtInOthers.forEach(id => {
             if (byId[id] && byId[id][r]) { buckets.others.push(byId[id][r]); more = true; }
           });
           r++;
         }
-        // Lead with AI/Tech hero, then Science + Vikings side-by-side matching mockup
+
+        // Lead with AI/Tech/Science/Built-in sections cleanly
         const pattern = ["ai", "science", "others", "tech", "ai", "science", "others", "tech", "tech", "others", "ai", "science", "others"];
-        const out = [];
+        const base = [];
         let p = 0;
         while (buckets.tech.length || buckets.ai.length || buckets.science.length || buckets.others.length) {
           const k = pattern[p % pattern.length];
-          if (buckets[k].length) out.push(buckets[k].shift());
+          if (buckets[k].length) base.push(buckets[k].shift());
           else {
             const fb = ["ai", "tech", "science", "others"].find(b => buckets[b].length);
-            if (fb) out.push(buckets[fb].shift());
+            if (fb) base.push(buckets[fb].shift());
           }
           p++;
         }
+
         if (state.sortMode === "newest") {
-          out.sort((a, b) => {
+          base.sort((a, b) => {
+            const pa = hasRealPhoto(a.item) ? 1 : 0;
+            const pb = hasRealPhoto(b.item) ? 1 : 0;
+            if (pa !== pb) return pb - pa;
             if (a.item.starter !== b.item.starter) return a.item.starter ? 1 : -1;
             return String(b.item.isoDate || "").localeCompare(String(a.item.isoDate || ""));
           });
         }
-        return out;
+
+        // Cap every custom category to at most 2 cards total AND <= 10% of the visible mix,
+        // interleaved subtly starting around slot 5 & slot 14 so one topic can NEVER flood All.
+        const customSecs = enabled.filter(s => s.isCustom);
+        const maxTotalCustom = Math.max(2, Math.floor(base.length * 0.10));
+        const customQueue = [];
+        for (let slot = 0; slot < 2; slot++) {
+          customSecs.forEach(s => {
+            if (customQueue.length < maxTotalCustom && byId[s.id] && byId[s.id][slot]) {
+              customQueue.push(byId[s.id][slot]);
+            }
+          });
+        }
+        customQueue.forEach((entry, i) => {
+          const insertAt = Math.min(base.length, 5 + i * 7);
+          base.splice(insertAt, 0, entry);
+        });
+
+        return base;
       }
 
       function getCurrentEntries() {
@@ -2081,31 +2273,36 @@
           if (sec.isCustom) {
             const q = sec.query || sec.title;
             customVids.push(
-              { id: "vp-" + sec.id + "-1", secId: sec.id, source: "YouTube · " + sec.short, dur: "Live", title: q + ": Hands-On Demos & Reviews", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " review demo") },
-              { id: "vp-" + sec.id + "-2", secId: sec.id, source: "YouTube · " + sec.short, dur: "Live", title: q + ": Deep Dives & Tutorials", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " deep dive tutorial") }
+              { id: "vp-" + sec.id + "-1", secId: sec.id, isCustom: true, source: "YouTube · " + sec.short, dur: "Live", title: q + ": Hands-On Demos & Reviews", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " review demo") },
+              { id: "vp-" + sec.id + "-2", secId: sec.id, isCustom: true, source: "YouTube · " + sec.short, dur: "Live", title: q + ": Deep Dives & Tutorials", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " deep dive tutorial") }
             );
           }
           sec.items.filter(i => i.type === "video" && !i.starter).forEach(it => {
-            customVids.push({ id: "vp-u-" + it.id, secId: sec.id, source: it.source, dur: "Video", title: it.title, url: it.url });
+            customVids.push({ id: "vp-u-" + it.id, secId: sec.id, isCustom: sec.isCustom, source: it.source, dur: "Video", title: it.title, url: it.url });
           });
         });
 
-        let pool = [...customVids, ...VIDEO_POOL.filter(v => enabledIds.has(v.secId))];
-        pool = pool.filter(v => !isDismissed(v.id, null));
+        const realPool = VIDEO_POOL.filter(v => enabledIds.has(v.secId) && !isDismissed(v.id, null));
+        const activeCustom = customVids.filter(v => !isDismissed(v.id, null));
 
         if (state.activeTab !== "all") {
-          const matching = pool.filter(v => v.secId === state.activeTab);
-          const rest = pool.filter(v => v.secId !== state.activeTab);
-          pool = matching.length >= 4 ? matching : matching.concat(rest);
-        } else {
-          const baseOrder = { ai: 3, tech: 2.8, science: 2.4, vikings: 1.5, bbq: 1.4, woodworking: 1.3, audio: 1.2, smarthome: 1.1, movies: 1.0 };
-          pool.sort((a, b) => {
-            const sb = (baseOrder[b.secId] || 1.8) + getTasteScore(b.secId, b.source, b.title);
-            const sa = (baseOrder[a.secId] || 1.8) + getTasteScore(a.secId, a.source, a.title);
-            return sb - sa;
-          });
+          const allCombined = [...activeCustom, ...realPool];
+          const matching = allCombined.filter(v => v.secId === state.activeTab);
+          const rest = allCombined.filter(v => v.secId !== state.activeTab);
+          return matching.length >= 4 ? matching : [...matching, ...rest];
         }
-        return pool;
+
+        // In "All" tab: lead with real YouTube videos (with real thumbnails & inline player),
+        // ranked by taste, and interleave at most 2 custom-topic videos starting at slot 4.
+        const rankedReal = realPool.slice();
+        if (state.sortMode === "curated") {
+          rankedReal.sort((a, b) => getTasteScore(b.secId, b.source, b.title) - getTasteScore(a.secId, a.source, a.title));
+        }
+        const out = rankedReal.slice();
+        activeCustom.slice(0, 2).forEach((cv, i) => {
+          out.splice(Math.min(out.length, 4 + i * 4), 0, cv);
+        });
+        return out;
       }
 
       function extractYouTubeId(url) {
@@ -2135,8 +2332,7 @@
           const liked = state.liked.includes(v.id);
           return `
             <div class="video-card-wrap">
-              <button type="button" class="video-dismiss-x" data-dismiss-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}" aria-label="Dismiss video" title="Mark watched / dismiss">${ICONS.close}</button>
-              <a class="video-card-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}">
+              <a class="video-card-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" ${ytId ? `data-play-yt="${esc(ytId)}"` : ""} data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}">
                 <div class="video-thumb">
                   <img src="${img}" data-fb="${fb}" alt="${esc(v.title)}" loading="lazy" />
                   <div class="play-overlay"><span class="play-circle">${ICONS.play}</span></div>
@@ -2148,6 +2344,14 @@
                 <span style="font-size:10.5px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${esc(v.source)}</span>
                 <button type="button" class="v-mini-btn${liked ? " liked" : ""}" data-like-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}" aria-label="Thumbs up" title="More like this">${liked ? ICONS.thumbFill : ICONS.thumb}</button>
                 <button type="button" class="v-mini-btn dislike" data-dislike-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}" aria-label="Thumbs down" title="Less like this">${ICONS.thumbDown}</button>
+                <div class="v-menu-wrap">
+                  <button type="button" class="v-mini-btn" data-vmenu-toggle="${esc(v.id)}" aria-label="Video options" title="More options" aria-haspopup="true" aria-expanded="false">${ICONS.dots}</button>
+                  <div class="v-menu-pop" data-vmenu-pop="${esc(v.id)}" role="menu">
+                    <button type="button" class="v-menu-item" role="menuitem" data-dismiss-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}">${ICONS.close} Mark Watched / Hide</button>
+                    <button type="button" class="v-menu-item" role="menuitem" data-dislike-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}">${ICONS.thumbDown} Not Interested</button>
+                    <a class="v-menu-item" role="menuitem" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext} Open in YouTube</a>
+                  </div>
+                </div>
               </div>
             </div>
           `;
@@ -2579,6 +2783,31 @@
           toggleLike(lkV.getAttribute("data-like-vid"), lkV.getAttribute("data-vsec"), lkV.getAttribute("data-vsrc"), lkV.getAttribute("data-vtitle"));
           return;
         }
+        const vmToggle = e.target.closest("[data-vmenu-toggle]");
+        if (vmToggle) {
+          e.preventDefault();
+          e.stopPropagation();
+          const vid = vmToggle.getAttribute("data-vmenu-toggle");
+          const pop = document.querySelector(`[data-vmenu-pop="${CSS.escape(vid)}"]`);
+          const wasOpen = pop && pop.classList.contains("open");
+          document.querySelectorAll(".v-menu-pop.open").forEach(el => el.classList.remove("open"));
+          if (pop && !wasOpen) pop.classList.add("open");
+          return;
+        }
+        if (!e.target.closest(".v-menu-wrap")) {
+          document.querySelectorAll(".v-menu-pop.open").forEach(el => el.classList.remove("open"));
+        }
+        const playYt = e.target.closest("[data-play-yt]");
+        if (playYt && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+          e.preventDefault();
+          const ytId = playYt.getAttribute("data-play-yt");
+          const title = playYt.getAttribute("data-open-title") || "Watch & Learn";
+          const src = playYt.getAttribute("data-open-src") || "YouTube";
+          const sec = playYt.getAttribute("data-open-sec") || "";
+          recordTaste(sec, src, title, 1.5);
+          openYtModal(ytId, title, src);
+          return;
+        }
         const dmV = e.target.closest("[data-dismiss-vid]");
         if (dmV) {
           e.preventDefault();
@@ -2608,6 +2837,62 @@
         const cp = e.target.closest("[data-copy-target]");
         if (cp) { const el = document.getElementById(cp.getAttribute("data-copy-target")); if (el) copyText(el.textContent.trim(), "Copied!"); }
       });
+
+      function openYtModal(ytId, title, source) {
+        const modal = document.getElementById("yt-modal");
+        const frame = document.getElementById("yt-embed-frame");
+        document.getElementById("yt-modal-title").textContent = title;
+        document.getElementById("yt-modal-src").textContent = source + " · YouTube";
+        document.getElementById("yt-open-external").href = `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`;
+        frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1`;
+        modal.classList.add("open");
+      }
+      function closeYtModal() {
+        const modal = document.getElementById("yt-modal");
+        const frame = document.getElementById("yt-embed-frame");
+        modal.classList.remove("open");
+        frame.src = "";
+      }
+      document.getElementById("yt-modal-close").addEventListener("click", closeYtModal);
+      document.getElementById("yt-modal").addEventListener("click", e => {
+        if (e.target.id === "yt-modal") closeYtModal();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (document.getElementById("yt-modal").classList.contains("open")) closeYtModal();
+          document.querySelectorAll(".v-menu-pop.open").forEach(el => el.classList.remove("open"));
+        }
+      });
+
+      const fsBtn = document.getElementById("fullscreen-btn");
+      function syncFsIcon() {
+        if (!fsBtn) return;
+        const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        fsBtn.innerHTML = active ? ICONS.fsExit : ICONS.fsEnter;
+        fsBtn.setAttribute("aria-label", active ? "Exit Fullscreen" : "Enter Fullscreen");
+        fsBtn.setAttribute("title", active ? "Exit Fullscreen" : "Enter Fullscreen");
+      }
+      if (fsBtn) {
+        fsBtn.addEventListener("click", async () => {
+          try {
+            const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+            if (!active) {
+              const el = document.documentElement;
+              if (el.requestFullscreen) await el.requestFullscreen();
+              else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+              else showToast("Tip: Use Chrome ⋮ → Add to Home screen for fullscreen");
+            } else {
+              if (document.exitFullscreen) await document.exitFullscreen();
+              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+          } catch (err) {
+            showToast("Fullscreen blocked here — tap ⋮ → Add to Home screen");
+          }
+          syncFsIcon();
+        });
+        document.addEventListener("fullscreenchange", syncFsIcon);
+        document.addEventListener("webkitfullscreenchange", syncFsIcon);
+      }
 
       document.getElementById("p-play").addEventListener("click", togglePlayPause);
       document.getElementById("p-prev").addEventListener("click", () => skipQueue(-1));

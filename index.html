@@ -415,6 +415,311 @@
       flex-shrink: 0;
       color: var(--ink-muted);
     }
+    .top5-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .top5-btn:hover { background: var(--pill-active-bg); color: var(--pill-active-fg); border-color: transparent; }
+    .top5-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .cat-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+    }
+    .bento-card.is-read .bento-title,
+    .bento-card.is-read .bento-summary,
+    .compact-row.is-read .compact-title {
+      opacity: 0.62;
+    }
+    .bento-card.is-read .bento-media img,
+    .compact-row.is-read .compact-thumb {
+      opacity: 0.72;
+    }
+    .read-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--surface-pill);
+      border: 1px solid var(--border);
+      padding: 0 5px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .caught-up-div {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .caught-up-div::before,
+    .caught-up-div::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+    }
+    .ord-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-pill);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .ord-btn:hover:not(:disabled) { color: var(--ink); border-color: var(--accent); }
+    .ord-btn:disabled { opacity: 0.32; cursor: default; }
+    .age-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-pill);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .wl-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wl-queue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-pill);
+      color: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wl-queue-btn:hover { background: var(--accent-soft); }
+    .fresh-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-pill);
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+    }
+    .fresh-select.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    /* Full Video Queue Drawer / Modal */
+    .q-modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+    }
+    .q-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-elev);
+    }
+    .q-toolbar select {
+      background: var(--surface-pill);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .q-list {
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+    }
+    .q-thumb-btn {
+      position: relative;
+      width: 96px;
+      height: 54px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      padding: 0;
+      background: #000;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .q-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .q-thumb-dur {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      background: rgba(0,0,0,0.82);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .q-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .q-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.28;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      color: var(--ink-soft);
+    }
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    /* Saved Sub-tabs (Saved Articles vs Watch Later Videos) */
+    .saved-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .saved-tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-pill);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .saved-tab-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-fg);
+      border-color: transparent;
+    }
+    .wl-saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wl-saved-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .taste-chip.unmute {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .taste-chip.unmute:hover { opacity: 0.85; }
+    .backup-area {
+      width: 100%;
+      min-height: 76px;
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: none;
+    }
+    .backup-area.open { display: block; }
     /* Inline YouTube Player Modal */
     .yt-modal-backdrop {
       position: fixed;
@@ -1181,7 +1486,10 @@
     <section class="video-section" id="video-section">
       <div class="section-head-row">
         <div>
-          <h2 class="wl-title">Watch &amp; Learn</h2>
+          <div class="wl-head-left">
+            <h2 class="wl-title">Watch &amp; Learn</h2>
+            <button type="button" class="wl-queue-btn" id="open-queue-btn" aria-label="Open full video queue">View All 37 ▾</button>
+          </div>
           <p class="wl-sub" id="wl-sub">Featured Videos</p>
         </div>
         <div class="wl-meta" id="updated-time-label">Starter + Live RSS</div>
@@ -1196,8 +1504,17 @@
         <button type="button" class="mini-btn" data-layout="flipbook" role="tab">Flipbook</button>
         <button type="button" class="mini-btn" data-layout="compact" role="tab">Compact</button>
       </div>
-      <div style="display:inline-flex;gap:6px;align-items:center;">
-        <button type="button" class="chip-action" id="sort-toggle-btn">Curated</button>
+      <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="top5-btn" id="top5-briefing-btn" title="Play top 5 unread For You stories aloud">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg> Top 5
+        </button>
+        <select class="fresh-select" id="freshness-select" aria-label="Freshness filter" title="Filter by publish age">
+          <option value="all">Age: All</option>
+          <option value="24h">Last 24h</option>
+          <option value="7d">Last 7d</option>
+          <option value="30d">Last 30d</option>
+        </select>
+        <button type="button" class="chip-action" id="sort-toggle-btn">For You</button>
         <button type="button" class="chip-action" id="saved-filter-btn">Saved (<span id="saved-count">0</span>)</button>
       </div>
     </div>
@@ -1313,7 +1630,11 @@
             <div class="taste-chips" id="taste-boosted-list"></div>
           </div>
           <div class="guide-card">
-            <h3>Muted / Downranked</h3>
+            <h3>Muted Sources &amp; Channels (Tap to Unmute)</h3>
+            <div class="taste-chips" id="muted-sources-list"></div>
+          </div>
+          <div class="guide-card">
+            <h3>Downranked Signals</h3>
             <div class="taste-chips" id="taste-muted-list"></div>
           </div>
           <div class="guide-card">
@@ -1321,8 +1642,24 @@
               <span id="taste-stats-label" style="font-family:var(--font-mono);font-size:11.5px;">0 liked · 0 dismissed</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn-ghost" id="restore-dismissed-btn">Restore Dismissed Items</button>
+                <button type="button" class="btn-ghost" id="reset-read-btn">Reset Read State</button>
                 <button type="button" class="btn-ghost" id="reset-taste-btn" style="color:#f87171;border-color:rgba(248,113,113,0.4);">Reset Learning</button>
               </div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <h3>Backup &amp; Restore (Local JSON)</h3>
+            <p>Back up your custom categories, 👍/👎 taste scores, dismissed items, muted sources, Watch Later videos, and Saved articles.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;">
+              <button type="button" class="btn-primary" id="export-backup-btn">Export Backup (.json)</button>
+              <button type="button" class="btn-ghost" id="copy-backup-btn">Copy JSON</button>
+              <button type="button" class="btn-ghost" id="import-backup-btn">Import Backup (.json)</button>
+              <button type="button" class="btn-ghost" id="paste-backup-toggle-btn">Paste JSON</button>
+              <input type="file" id="import-backup-file" accept=".json,application/json" style="display:none;" />
+            </div>
+            <textarea id="paste-backup-area" class="backup-area" placeholder="Paste previously copied Doc's Dispatch backup JSON here..."></textarea>
+            <div id="paste-backup-actions" style="display:none;margin-top:6px;">
+              <button type="button" class="btn-primary" id="apply-paste-backup-btn">Restore Pasted Backup</button>
             </div>
           </div>
         </div>
@@ -1376,8 +1713,33 @@
       </div>
       <div class="yt-modal-ftr">
         <span class="yt-modal-note">If playback is restricted by the channel, open directly in YouTube.</span>
-        <a class="yt-open-btn" id="yt-open-external" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Open in YouTube App ↗</a>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" id="yt-watch-later-btn">Watch Later</button>
+          <a class="yt-open-btn" id="yt-open-external" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Open in YouTube App ↗</a>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <div class="yt-modal-backdrop" id="queue-modal" role="dialog" aria-modal="true" aria-labelledby="queue-modal-title">
+    <div class="q-modal">
+      <div class="yt-modal-hdr">
+        <div class="yt-modal-meta">
+          <h3 class="yt-modal-title" id="queue-modal-title">Full Video Queue</h3>
+          <div class="yt-modal-src" id="queue-modal-sub">All queued videos · batch-prune or save to Watch Later</div>
+        </div>
+        <button type="button" class="yt-modal-close" id="queue-modal-close" aria-label="Close video queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="q-toolbar">
+        <select id="queue-cat-filter" aria-label="Filter video queue by category">
+          <option value="all">All Categories</option>
+        </select>
+        <button type="button" class="btn-primary" id="pull-fresh-vids-btn" style="padding:6px 12px;font-size:11.5px;">Pull Fresh Videos</button>
+        <span id="queue-count-meta" style="margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);"></span>
+      </div>
+      <div class="q-list" id="queue-list"></div>
     </div>
   </div>
 
@@ -1540,43 +1902,43 @@
       }
 
       const VIDEO_POOL = [
-        { id: "vp-ai-1", secId: "ai", ytId: "XASPkhYLtnk", source: "Mikey No Code", dur: "29:57", title: "Claude Code: Build Your First AI Agent Better Than 99% of People", url: "https://www.youtube.com/watch?v=XASPkhYLtnk" },
-        { id: "vp-ai-2", secId: "ai", ytId: "p_8qG98AtgY", source: "Teacher's Tech", dur: "19:23", title: "How to Build Your First AI Agent in Claude Code (Runs Your Week)", url: "https://www.youtube.com/watch?v=p_8qG98AtgY" },
-        { id: "vp-ai-3", secId: "ai", ytId: "F8jidmEkIeM", source: "Grace Leung", dur: "20:01", title: "Build Your First AI Agent in 20 Minutes (100% No Coding)", url: "https://www.youtube.com/watch?v=F8jidmEkIeM" },
-        { id: "vp-ai-4", secId: "ai", ytId: "gHB4JFG9i3k", source: "Teacher's Tech", dur: "25:38", title: "Agentic Workflows Step-by-Step: CLAUDE.md, Plan Mode & Memory", url: "https://www.youtube.com/watch?v=gHB4JFG9i3k" },
-        { id: "vp-tech-1", secId: "tech", ytId: "USioSXDBIQw", source: "JerryRigEverything", dur: "07:40", title: "Google Pixel 10 Pro XL Teardown \u2014 Finally Easy to Repair?", url: "https://www.youtube.com/watch?v=USioSXDBIQw" },
-        { id: "vp-tech-2", secId: "tech", ytId: "iuuLBjIT4vo", source: "JerryRigEverything", dur: "10:22", title: "Nothing Phone 4a Pro Inside Look & Durability Teardown", url: "https://www.youtube.com/watch?v=iuuLBjIT4vo" },
-        { id: "vp-tech-3", secId: "tech", ytId: "FDNbcfMaF6o", source: "JerryRigEverything", dur: "02:18", title: "Liquid-Cooled Smartphone of 2026: Wait Until You See Inside", url: "https://www.youtube.com/watch?v=FDNbcfMaF6o" },
-        { id: "vp-tech-4", secId: "tech", ytId: "WzdR8f2LzwM", source: "JerryRigEverything", dur: "01:33", title: "Hardware Teardown: What Engineers Hid Under the Backplate", url: "https://www.youtube.com/watch?v=WzdR8f2LzwM" },
-        { id: "vp-sci-1", secId: "science", ytId: "zNzzGgr2mhk", source: "Veritasium", dur: "07:51", title: "How To Make a Quantum Bit (Silicon Solid-State Qubit)", url: "https://www.youtube.com/watch?v=zNzzGgr2mhk" },
-        { id: "vp-sci-2", secId: "science", ytId: "mZsaaturR6E", source: "Kurzgesagt", dur: "06:16", title: "Fusion Power Explained \u2014 Future or Failure", url: "https://www.youtube.com/watch?v=mZsaaturR6E" },
-        { id: "vp-sci-3", secId: "science", ytId: "BzK0ydOF0oU", source: "Real Engineering", dur: "17:04", title: "The Engineering Problem with Nuclear Fusion Reactors", url: "https://www.youtube.com/watch?v=BzK0ydOF0oU" },
-        { id: "vp-sci-4", secId: "science", ytId: "KfODG5REyss", source: "Veritasium", dur: "65:56", title: "Superfluidity & Absolute Zero: Quantum Physics Up Close", url: "https://www.youtube.com/watch?v=KfODG5REyss" },
-        { id: "vp-sci-5", secId: "science", ytId: "ZLAmVFKy4II", source: "Dr Ben Miles", dur: "01:11", title: "Scientists Created Fusion Tritium Fuel From Nuclear Waste", url: "https://www.youtube.com/watch?v=ZLAmVFKy4II" },
-        { id: "vp-sci-6", secId: "science", ytId: "NIk_0AW5hFU", source: "Veritasium", dur: "44:16", title: "Bell's Theorem & Entanglement: Einstein vs Bohr", url: "https://www.youtube.com/watch?v=NIk_0AW5hFU" },
-        { id: "vp-vik-1", secId: "vikings", ytId: "KvA21wwFvsE", source: "TheFootballFreak", dur: "11:46", title: "The Vikings Are Making Offense Impossible \u2014 Film Breakdown", url: "https://www.youtube.com/watch?v=KvA21wwFvsE" },
-        { id: "vp-vik-2", secId: "vikings", ytId: "xwDspNfCsqs", source: "Jackson Krueger Sports", dur: "08:59", title: "Film Study: How Brian Flores' Vikings Dominated Chicago", url: "https://www.youtube.com/watch?v=xwDspNfCsqs" },
-        { id: "vp-vik-3", secId: "vikings", ytId: "3KEnC5yQ-RQ", source: "The OLine Committee", dur: "11:23", title: "FILM: How the Minnesota Vikings Defense Creates Chaos", url: "https://www.youtube.com/watch?v=3KEnC5yQ-RQ" },
-        { id: "vp-vik-4", secId: "vikings", ytId: "ltZMIeKkBn8", source: "TheFootballFreak", dur: "11:48", title: "How the Vikings Defense Keeps Breaking NFL Offenses", url: "https://www.youtube.com/watch?v=ltZMIeKkBn8" },
-        { id: "vp-sh-1", secId: "smarthome", ytId: "uWR8ybMnAKk", source: "The Bearded Tech Guy", dur: "03:54", title: "How to Add Samsung SmartThings to Google Home", url: "https://www.youtube.com/watch?v=uWR8ybMnAKk" },
-        { id: "vp-sh-2", secId: "smarthome", ytId: "-W2cgnagG_I", source: "nukem384", dur: "06:18", title: "Google Home: How to Set Up a Thermostat Automation Routine", url: "https://www.youtube.com/watch?v=-W2cgnagG_I" },
-        { id: "vp-sh-3", secId: "smarthome", ytId: "ZOsWIThNcpc", source: "Tech With Brett", dur: "14:38", title: "Organize Your Favorite Devices in the Google Home App", url: "https://www.youtube.com/watch?v=ZOsWIThNcpc" },
-        { id: "vp-sh-4", secId: "smarthome", ytId: "JXvTzBlsVD4", source: "Smart Home Solver", dur: "05:27", title: "Building the Ultimate Google Smart Home Wall Dashboard", url: "https://www.youtube.com/watch?v=JXvTzBlsVD4" },
-        { id: "vp-bbq-1", secId: "bbq", ytId: "WDHLV7EaHCE", source: "Mad Scientist BBQ", dur: "21:19", title: "Brisket Battle: Franklin Offset vs Traeger vs Weber", url: "https://www.youtube.com/watch?v=WDHLV7EaHCE" },
-        { id: "vp-bbq-2", secId: "bbq", ytId: "NGucNJ67_wg", source: "Mad Scientist BBQ", dur: "14:50", title: "How to Manage the Fire in an Offset Smoker", url: "https://www.youtube.com/watch?v=NGucNJ67_wg" },
-        { id: "vp-bbq-3", secId: "bbq", ytId: "SbVIBqrNIjo", source: "Mad Scientist & Chuds", dur: "27:36", title: "Cooking a Brisket with Only Mesquite on an Offset Pit", url: "https://www.youtube.com/watch?v=SbVIBqrNIjo" },
-        { id: "vp-bbq-4", secId: "bbq", ytId: "lGdFDWW08ao", source: "Chuds BBQ", dur: "10:03", title: "Smoked Pork Belly on an Offset Smoker (Post Oak)", url: "https://www.youtube.com/watch?v=lGdFDWW08ao" },
-        { id: "vp-aud-1", secId: "audio", ytId: "uLpE6jESeMc", source: "How To Write Songs", dur: "14:30", title: "5 Simple Songwriting Exercises to Transform Your Lyrics", url: "https://www.youtube.com/watch?v=uLpE6jESeMc" },
-        { id: "vp-aud-2", secId: "audio", ytId: "Ik1rUSYg7ho", source: "Home Studio Corner", dur: "11:02", title: "6 Practical Habits That Changed My Songwriting Forever", url: "https://www.youtube.com/watch?v=Ik1rUSYg7ho" },
-        { id: "vp-aud-3", secId: "audio", ytId: "VXQPNBNE-U8", source: "How To Write Songs", dur: "01:00", title: "The Core Secret to Writing Stronger, Memorable Lyrics", url: "https://www.youtube.com/watch?v=VXQPNBNE-U8" },
-        { id: "vp-wood-1", secId: "wood", ytId: "qFgnQOxxArM", source: "Bourbon Moth", dur: "14:42", title: "Easy Box Joint Jig | How to Cut Clean Box Joints", url: "https://www.youtube.com/watch?v=qFgnQOxxArM" },
-        { id: "vp-wood-2", secId: "wood", ytId: "sXfD81pFJc8", source: "Bourbon Moth", dur: "24:01", title: "Ultimate Table Saw Upgrade & Universal Shop Jig", url: "https://www.youtube.com/watch?v=sXfD81pFJc8" },
-        { id: "vp-wood-3", secId: "wood", ytId: "z4emg283YC8", source: "Jonathan Katz-Moses", dur: "146:56", title: "10 Essential Woodworking Joints You Need to Know", url: "https://www.youtube.com/watch?v=z4emg283YC8" },
-        { id: "vp-wood-4", secId: "wood", ytId: "c09mTJ6w-CQ", source: "Bourbon Moth", dur: "22:17", title: "Universal Shop Jig Build That Upgrades Every Project", url: "https://www.youtube.com/watch?v=c09mTJ6w-CQ" },
-        { id: "vp-mov-1", secId: "movies", ytId: "doaQC-S8de8", source: "Every Frame a Painting", dur: "08:25", title: "Akira Kurosawa \u2014 Composing Movement in Cinema", url: "https://www.youtube.com/watch?v=doaQC-S8de8" },
-        { id: "vp-mov-2", secId: "movies", ytId: "oz49vQwSoTE", source: "Every Frame a Painting", dur: "07:37", title: "Satoshi Kon \u2014 Editing Space & Time", url: "https://www.youtube.com/watch?v=oz49vQwSoTE" },
-        { id: "vp-mov-3", secId: "movies", ytId: "GfqD5WqChUY", source: "Nerdwriter1", dur: "05:31", title: "How David Fincher Hijacks Your Eyes with Camera Movement", url: "https://www.youtube.com/watch?v=GfqD5WqChUY" },
-        { id: "vp-mov-4", secId: "movies", ytId: "5V-k-p4wzxg", source: "Every Frame a Painting", dur: "02:59", title: "The Silence of the Lambs \u2014 Who Wins the Scene?", url: "https://www.youtube.com/watch?v=5V-k-p4wzxg" },
+        { id: "vp-ai-1", secId: "ai", ytId: "XASPkhYLtnk", pubDate: "2026-05-08T14:15:04Z", source: "Mikey No Code", dur: "29:57", title: "Claude Code: Build Your First AI Agent Better Than 99% of People", url: "https://www.youtube.com/watch?v=XASPkhYLtnk" },
+        { id: "vp-ai-2", secId: "ai", ytId: "p_8qG98AtgY", pubDate: "2026-11-11T11:30:07Z", source: "Teacher's Tech", dur: "19:23", title: "How to Build Your First AI Agent in Claude Code (Runs Your Week)", url: "https://www.youtube.com/watch?v=p_8qG98AtgY" },
+        { id: "vp-ai-3", secId: "ai", ytId: "F8jidmEkIeM", pubDate: "2026-10-30T13:00:10Z", source: "Grace Leung", dur: "20:01", title: "Build Your First AI Agent in 20 Minutes (100% No Coding)", url: "https://www.youtube.com/watch?v=F8jidmEkIeM" },
+        { id: "vp-ai-4", secId: "ai", ytId: "gHB4JFG9i3k", pubDate: "2026-03-23T11:01:10Z", source: "Teacher's Tech", dur: "25:38", title: "Agentic Workflows Step-by-Step: CLAUDE.md, Plan Mode & Memory", url: "https://www.youtube.com/watch?v=gHB4JFG9i3k" },
+        { id: "vp-tech-1", secId: "tech", ytId: "USioSXDBIQw", pubDate: "2025-09-11T13:07:00Z", source: "JerryRigEverything", dur: "07:40", title: "Google Pixel 10 Pro XL Teardown \u2014 Finally Easy to Repair?", url: "https://www.youtube.com/watch?v=USioSXDBIQw" },
+        { id: "vp-tech-2", secId: "tech", ytId: "iuuLBjIT4vo", pubDate: "2026-04-09T18:37:06Z", source: "JerryRigEverything", dur: "10:22", title: "Nothing Phone 4a Pro Inside Look & Durability Teardown", url: "https://www.youtube.com/watch?v=iuuLBjIT4vo" },
+        { id: "vp-tech-3", secId: "tech", ytId: "FDNbcfMaF6o", pubDate: "2026-11-11T19:11:25Z", source: "JerryRigEverything", dur: "02:18", title: "Liquid-Cooled Smartphone of 2026: Wait Until You See Inside", url: "https://www.youtube.com/watch?v=FDNbcfMaF6o" },
+        { id: "vp-tech-4", secId: "tech", ytId: "WzdR8f2LzwM", pubDate: "2025-11-10T04:08:12Z", source: "JerryRigEverything", dur: "01:33", title: "Hardware Teardown: What Engineers Hid Under the Backplate", url: "https://www.youtube.com/watch?v=WzdR8f2LzwM" },
+        { id: "vp-sci-1", secId: "science", ytId: "zNzzGgr2mhk", pubDate: "2013-07-23T15:16:32Z", source: "Veritasium", dur: "07:51", title: "How To Make a Quantum Bit (Silicon Solid-State Qubit)", url: "https://www.youtube.com/watch?v=zNzzGgr2mhk" },
+        { id: "vp-sci-2", secId: "science", ytId: "mZsaaturR6E", pubDate: "2016-11-10T17:26:44Z", source: "Kurzgesagt", dur: "06:16", title: "Fusion Power Explained \u2014 Future or Failure", url: "https://www.youtube.com/watch?v=mZsaaturR6E" },
+        { id: "vp-sci-3", secId: "science", ytId: "BzK0ydOF0oU", pubDate: "2022-12-11T17:00:05Z", source: "Real Engineering", dur: "17:04", title: "The Engineering Problem with Nuclear Fusion Reactors", url: "https://www.youtube.com/watch?v=BzK0ydOF0oU" },
+        { id: "vp-sci-4", secId: "science", ytId: "KfODG5REyss", pubDate: "2026-11-04T15:52:59Z", source: "Veritasium", dur: "65:56", title: "Superfluidity & Absolute Zero: Quantum Physics Up Close", url: "https://www.youtube.com/watch?v=KfODG5REyss" },
+        { id: "vp-sci-5", secId: "science", ytId: "ZLAmVFKy4II", pubDate: "2025-09-09T14:59:48Z", source: "Dr Ben Miles", dur: "01:11", title: "Scientists Created Fusion Tritium Fuel From Nuclear Waste", url: "https://www.youtube.com/watch?v=ZLAmVFKy4II" },
+        { id: "vp-sci-6", secId: "science", ytId: "NIk_0AW5hFU", pubDate: "2025-12-19T06:03:02Z", source: "Veritasium", dur: "44:16", title: "Bell's Theorem & Entanglement: Einstein vs Bohr", url: "https://www.youtube.com/watch?v=NIk_0AW5hFU" },
+        { id: "vp-vik-1", secId: "vikings", ytId: "KvA21wwFvsE", pubDate: "2026-12-11T19:37:34Z", source: "TheFootballFreak", dur: "11:46", title: "The Vikings Are Making Offense Impossible \u2014 Film Breakdown", url: "https://www.youtube.com/watch?v=KvA21wwFvsE" },
+        { id: "vp-vik-2", secId: "vikings", ytId: "xwDspNfCsqs", pubDate: "2026-09-21T18:00:09Z", source: "Jackson Krueger Sports", dur: "08:59", title: "Film Study: How Brian Flores' Vikings Dominated Chicago", url: "https://www.youtube.com/watch?v=xwDspNfCsqs" },
+        { id: "vp-vik-3", secId: "vikings", ytId: "3KEnC5yQ-RQ", pubDate: "2026-10-28T20:00:31Z", source: "The OLine Committee", dur: "11:23", title: "FILM: How the Minnesota Vikings Defense Creates Chaos", url: "https://www.youtube.com/watch?v=3KEnC5yQ-RQ" },
+        { id: "vp-vik-4", secId: "vikings", ytId: "ltZMIeKkBn8", pubDate: "2026-11-16T20:50:00Z", source: "TheFootballFreak", dur: "11:48", title: "How the Vikings Defense Keeps Breaking NFL Offenses", url: "https://www.youtube.com/watch?v=ltZMIeKkBn8" },
+        { id: "vp-sh-1", secId: "smarthome", ytId: "uWR8ybMnAKk", pubDate: "2021-05-06T14:41:03Z", source: "The Bearded Tech Guy", dur: "03:54", title: "How to Add Samsung SmartThings to Google Home", url: "https://www.youtube.com/watch?v=uWR8ybMnAKk" },
+        { id: "vp-sh-2", secId: "smarthome", ytId: "-W2cgnagG_I", pubDate: "2025-10-30T15:00:00Z", source: "nukem384", dur: "06:18", title: "Google Home: How to Set Up a Thermostat Automation Routine", url: "https://www.youtube.com/watch?v=-W2cgnagG_I" },
+        { id: "vp-sh-3", secId: "smarthome", ytId: "ZOsWIThNcpc", pubDate: "2026-03-06T15:31:29Z", source: "Tech With Brett", dur: "14:38", title: "Organize Your Favorite Devices in the Google Home App", url: "https://www.youtube.com/watch?v=ZOsWIThNcpc" },
+        { id: "vp-sh-4", secId: "smarthome", ytId: "JXvTzBlsVD4", pubDate: "2023-06-23T16:02:45Z", source: "Smart Home Solver", dur: "05:27", title: "Building the Ultimate Google Smart Home Wall Dashboard", url: "https://www.youtube.com/watch?v=JXvTzBlsVD4" },
+        { id: "vp-bbq-1", secId: "bbq", ytId: "WDHLV7EaHCE", pubDate: "2021-08-06T21:44:50Z", source: "Mad Scientist BBQ", dur: "21:19", title: "Brisket Battle: Franklin Offset vs Traeger vs Weber", url: "https://www.youtube.com/watch?v=WDHLV7EaHCE" },
+        { id: "vp-bbq-2", secId: "bbq", ytId: "NGucNJ67_wg", pubDate: "2021-01-02T19:55:07Z", source: "Mad Scientist BBQ", dur: "14:50", title: "How to Manage the Fire in an Offset Smoker", url: "https://www.youtube.com/watch?v=NGucNJ67_wg" },
+        { id: "vp-bbq-3", secId: "bbq", ytId: "SbVIBqrNIjo", pubDate: "2022-03-11T18:56:36Z", source: "Mad Scientist & Chuds", dur: "27:36", title: "Cooking a Brisket with Only Mesquite on an Offset Pit", url: "https://www.youtube.com/watch?v=SbVIBqrNIjo" },
+        { id: "vp-bbq-4", secId: "bbq", ytId: "lGdFDWW08ao", pubDate: "2020-07-21T13:00:19Z", source: "Chuds BBQ", dur: "10:03", title: "Smoked Pork Belly on an Offset Smoker (Post Oak)", url: "https://www.youtube.com/watch?v=lGdFDWW08ao" },
+        { id: "vp-aud-1", secId: "audio", ytId: "uLpE6jESeMc", pubDate: "2023-09-19T15:00:48Z", source: "How To Write Songs", dur: "14:30", title: "5 Simple Songwriting Exercises to Transform Your Lyrics", url: "https://www.youtube.com/watch?v=uLpE6jESeMc" },
+        { id: "vp-aud-2", secId: "audio", ytId: "Ik1rUSYg7ho", pubDate: "2024-02-14T17:00:21Z", source: "Home Studio Corner", dur: "11:02", title: "6 Practical Habits That Changed My Songwriting Forever", url: "https://www.youtube.com/watch?v=Ik1rUSYg7ho" },
+        { id: "vp-aud-3", secId: "audio", ytId: "VXQPNBNE-U8", pubDate: "2023-03-04T14:30:15Z", source: "How To Write Songs", dur: "01:00", title: "The Core Secret to Writing Stronger, Memorable Lyrics", url: "https://www.youtube.com/watch?v=VXQPNBNE-U8" },
+        { id: "vp-wood-1", secId: "wood", ytId: "qFgnQOxxArM", pubDate: "2020-04-16T18:33:00Z", source: "Bourbon Moth", dur: "14:42", title: "Easy Box Joint Jig | How to Cut Clean Box Joints", url: "https://www.youtube.com/watch?v=qFgnQOxxArM" },
+        { id: "vp-wood-2", secId: "wood", ytId: "sXfD81pFJc8", pubDate: "2024-06-08T12:00:53Z", source: "Bourbon Moth", dur: "24:01", title: "Ultimate Table Saw Upgrade & Universal Shop Jig", url: "https://www.youtube.com/watch?v=sXfD81pFJc8" },
+        { id: "vp-wood-3", secId: "wood", ytId: "z4emg283YC8", pubDate: "2024-03-10T11:00:51Z", source: "Jonathan Katz-Moses", dur: "146:56", title: "10 Essential Woodworking Joints You Need to Know", url: "https://www.youtube.com/watch?v=z4emg283YC8" },
+        { id: "vp-wood-4", secId: "wood", ytId: "c09mTJ6w-CQ", pubDate: "2025-07-12T12:01:07Z", source: "Bourbon Moth", dur: "22:17", title: "Universal Shop Jig Build That Upgrades Every Project", url: "https://www.youtube.com/watch?v=c09mTJ6w-CQ" },
+        { id: "vp-mov-1", secId: "movies", ytId: "doaQC-S8de8", pubDate: "2015-03-20T00:59:28Z", source: "Every Frame a Painting", dur: "08:25", title: "Akira Kurosawa \u2014 Composing Movement in Cinema", url: "https://www.youtube.com/watch?v=doaQC-S8de8" },
+        { id: "vp-mov-2", secId: "movies", ytId: "oz49vQwSoTE", pubDate: "2014-07-25T02:01:22Z", source: "Every Frame a Painting", dur: "07:37", title: "Satoshi Kon \u2014 Editing Space & Time", url: "https://www.youtube.com/watch?v=oz49vQwSoTE" },
+        { id: "vp-mov-3", secId: "movies", ytId: "GfqD5WqChUY", pubDate: "2017-10-18T14:00:01Z", source: "Nerdwriter1", dur: "05:31", title: "How David Fincher Hijacks Your Eyes with Camera Movement", url: "https://www.youtube.com/watch?v=GfqD5WqChUY" },
+        { id: "vp-mov-4", secId: "movies", ytId: "5V-k-p4wzxg", pubDate: "2014-10-15T00:57:24Z", source: "Every Frame a Painting", dur: "02:59", title: "The Silence of the Lambs \u2014 Who Wins the Scene?", url: "https://www.youtube.com/watch?v=5V-k-p4wzxg" },
       ];
 
       function mkItem(id, sectionId, type, source, date, isoDate, readTime, title, summary, url, isNew) {
@@ -1731,7 +2093,15 @@
           lastUpdated: null,
           sections: STARTER_SECTIONS.map(s => ({ ...s, items: s.items.map(i => ({ ...i })) })),
           customFeeds: DEFAULT_FEEDS.map(f => ({ ...f })),
+          freshness: "all",
+          savedSubTab: "articles",
           bookmarks: [],
+          watchLater: [],
+          mutedSources: [],
+          liveVideos: [],
+          readIds: [],
+          lastVisitTs: 0,
+          sectionOrder: [],
           liked: [],
           dismissed: [],
           taste: { categories: {}, sources: {}, keywords: {} }
@@ -1766,6 +2136,14 @@
               }
             });
           }
+          if (Array.isArray(p.sectionOrder) && p.sectionOrder.length) {
+            const rank = new Map(p.sectionOrder.map((id, idx) => [id, idx]));
+            sections.sort((a, b) => {
+              const ra = rank.has(a.id) ? rank.get(a.id) : 9999;
+              const rb = rank.has(b.id) ? rank.get(b.id) : 9999;
+              return ra - rb;
+            });
+          }
           return {
             theme: p.theme === "light" ? "light" : "dark",
             layout: ["bento", "flipbook", "compact"].includes(p.layout) ? p.layout : "bento",
@@ -1773,6 +2151,14 @@
             activeFlipIdx: Number(p.activeFlipIdx) || 0,
             sortMode: p.sortMode === "newest" ? "newest" : "curated",
             filterSaved: Boolean(p.filterSaved),
+            freshness: ["all", "24h", "7d", "30d"].includes(p.freshness) ? p.freshness : "all",
+            savedSubTab: p.savedSubTab === "videos" ? "videos" : "articles",
+            watchLater: Array.isArray(p.watchLater) ? p.watchLater : [],
+            mutedSources: Array.isArray(p.mutedSources) ? p.mutedSources : [],
+            liveVideos: Array.isArray(p.liveVideos) ? p.liveVideos : [],
+            readIds: Array.isArray(p.readIds) ? p.readIds : [],
+            lastVisitTs: Number(p.lastVisitTs) || 0,
+            sectionOrder: Array.isArray(p.sectionOrder) ? p.sectionOrder : [],
             searchQuery: "",
             keepAwake: p.keepAwake !== false,
             ttsRate: [1, 1.25, 1.5, 2].includes(p.ttsRate) ? p.ttsRate : 1,
@@ -1796,6 +2182,47 @@
       }
 
       let state = loadState();
+      const PREV_VISIT_TS = state.lastVisitTs || 0;
+      const markSessionVisit = () => {
+        state.lastVisitTs = Date.now();
+        saveState();
+      };
+      setTimeout(markSessionVisit, 15000);
+      window.addEventListener("pagehide", markSessionVisit);
+
+      const CAT_ACCENTS = {
+        tech: "#60A5FA",
+        ai: "#34D399",
+        science: "#22D3EE",
+        vikings: "#A78BFA",
+        smarthome: "#818CF8",
+        bbq: "#F59E0B",
+        audio: "#FB7185",
+        wood: "#D97706",
+        woodworking: "#D97706",
+        movies: "#E2B857"
+      };
+      const CUSTOM_ACCENT_POOL = ["#38BDF8", "#F472B6", "#4ADE80", "#FBBF24", "#C084FC", "#FB923C"];
+      function getCategoryAccent(secId) {
+        if (CAT_ACCENTS[secId]) return CAT_ACCENTS[secId];
+        let h = 0;
+        const s = String(secId || "");
+        for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+        return CUSTOM_ACCENT_POOL[h % CUSTOM_ACCENT_POOL.length];
+      }
+
+      function isReadItem(id) {
+        return (state.readIds || []).includes(id);
+      }
+      function markRead(id) {
+        if (!id) return;
+        if (!state.readIds.includes(id)) {
+          state.readIds.push(id);
+          if (state.readIds.length > 300) state.readIds = state.readIds.slice(-300);
+          saveState();
+          document.querySelectorAll(`[data-card-id="${CSS.escape(id)}"]`).forEach(el => el.classList.add("is-read"));
+        }
+      }
 
       function saveState() {
         try {
@@ -1812,7 +2239,7 @@
             sections: state.sections.filter(s => !s.isCustom).map(s => ({ id: s.id, enabled: s.enabled })),
             customSections: state.sections.filter(s => s.isCustom).map(s => ({ id: s.id, title: s.title, enabled: s.enabled })),
             customFeeds: state.customFeeds, bookmarks: state.bookmarks,
-            liked: state.liked, dismissed: state.dismissed, taste: state.taste, liveBySec
+            freshness: state.freshness, savedSubTab: state.savedSubTab, watchLater: state.watchLater, mutedSources: state.mutedSources, liveVideos: (state.liveVideos || []).slice(0, 30), readIds: (state.readIds || []).slice(-300), lastVisitTs: state.lastVisitTs || 0, sectionOrder: state.sections.map(s => s.id), liked: state.liked, dismissed: state.dismissed, taste: state.taste, liveBySec
           }));
         } catch (e) {}
       }
@@ -1826,6 +2253,7 @@
         pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
         thumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
         thumbFill: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
+        mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>',
         dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
         ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
         fsEnter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
@@ -1943,8 +2371,111 @@
       }
 
       function getEnabledSections() { return state.sections.filter(s => s.enabled); }
+      function parsePubMs(val) {
+        if (!val) return null;
+        const s = String(val).trim();
+        if (!s) return null;
+        const norm = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s) ? s.replace(" ", "T") + "Z" : s;
+        const t = Date.parse(norm);
+        return Number.isNaN(t) ? null : t;
+      }
+
+      function formatAgeBadge(val) {
+        const ms = parsePubMs(val);
+        if (!ms) return "";
+        const now = Date.now();
+        const diffMs = now - ms;
+        const s = String(val).trim();
+        const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(s);
+        const mins = Math.floor(diffMs / 60000);
+        const hrs = Math.floor(diffMs / 3600000);
+        const days = Math.floor(diffMs / 86400000);
+        if (!dateOnly && diffMs >= 0 && mins < 60) return mins <= 1 ? "Just now" : `${mins}m ago`;
+        if (!dateOnly && diffMs >= 0 && hrs < 24) return `${hrs}h ago`;
+        if (days === 0 && diffMs >= 0) return "Today";
+        if (days >= 1 && days <= 6) return `${days}d ago`;
+        const d = new Date(ms);
+        const curYear = new Date(now).getFullYear();
+        const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        if (d.getFullYear() === curYear) return `${months[d.getMonth()]} ${d.getDate()}`;
+        return `${months[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      function passesFreshness(val) {
+        if (!state.freshness || state.freshness === "all") return true;
+        const ms = parsePubMs(val);
+        if (!ms) return false;
+        const ageHrs = (Date.now() - ms) / 3600000;
+        if (state.freshness === "24h") return ageHrs <= 24;
+        if (state.freshness === "7d") return ageHrs <= 24 * 7;
+        if (state.freshness === "30d") return ageHrs <= 24 * 30;
+        return true;
+      }
+
+      function isSourceMuted(source) {
+        if (!source) return false;
+        const k = String(source).trim().toLowerCase();
+        return (state.mutedSources || []).includes(k);
+      }
+
+      function muteSource(source) {
+        if (!source) return;
+        const k = String(source).trim().toLowerCase();
+        if (!k) return;
+        if (!state.mutedSources.includes(k)) {
+          state.mutedSources.push(k);
+          saveState();
+          render();
+          if (document.getElementById("queue-modal").classList.contains("open")) renderQueueModal();
+          showToast(`Muted ${source}`, "Undo", () => {
+            state.mutedSources = state.mutedSources.filter(x => x !== k);
+            saveState();
+            render();
+            if (document.getElementById("queue-modal").classList.contains("open")) renderQueueModal();
+            showToast(`Unmuted ${source}`);
+          });
+        }
+      }
+
+      function unmuteSource(sourceKey) {
+        state.mutedSources = state.mutedSources.filter(x => x !== sourceKey);
+        saveState();
+        render();
+        renderModal();
+        showToast("Source unmuted");
+      }
+
+      function isWatchLater(vidId) {
+        return (state.watchLater || []).some(v => v.id === vidId);
+      }
+
+      function toggleWatchLater(videoObj) {
+        if (!videoObj || !videoObj.id) return;
+        const idx = state.watchLater.findIndex(v => v.id === videoObj.id);
+        if (idx >= 0) {
+          state.watchLater.splice(idx, 1);
+          showToast("Removed from Watch Later");
+        } else {
+          state.watchLater.unshift({ ...videoObj });
+          recordTaste(videoObj.secId, videoObj.source, videoObj.title, 2.5);
+          showToast("Saved to Watch Later");
+        }
+        saveState();
+        render();
+        if (document.getElementById("queue-modal").classList.contains("open")) renderQueueModal();
+        syncYtModalWatchLater();
+      }
+
+      function findVideoById(vidId) {
+        const all = [...(state.liveVideos || []), ...VIDEO_POOL, ...(state.watchLater || [])];
+        const hit = all.find(v => v.id === vidId);
+        if (hit) return hit;
+        const enabled = getEnabledSections();
+        return getVideoPoolForTab(enabled, true).find(v => v.id === vidId) || null;
+      }
+
       function sortItems(items, secId) {
-        const active = items.filter(i => !isDismissed(i.id, i.url));
+        const active = items.filter(i => !isDismissed(i.id, i.url) && !isSourceMuted(i.source) && passesFreshness(i.pubDate || i.isoDate));
         if (state.sortMode === "newest") {
           return [...active].sort((a, b) => {
             if (a.starter !== b.starter) return a.starter ? 1 : -1;
@@ -2136,7 +2667,7 @@
           art.onerror = () => { art.src = getCoverArt(cur.sec.id, cur.item.source, cur.item.title, cur.idx); };
           document.getElementById("player-title").textContent = cur.item.title;
           document.getElementById("player-sub").textContent = tts.playing
-            ? `${cur.sec.short} · ${tts.paused ? "Paused" : "Playing"} · ${tts.index + 1}/${tts.queue.length}`
+            ? `${tts.briefingMode ? "Briefing" : cur.sec.short} ${tts.index + 1}/${tts.queue.length} · ${tts.paused ? "Paused" : cur.sec.short}`
             : `${cur.sec.short} Briefing · ${cur.item.readTime || "Audio"}`;
         }
         document.getElementById("p-play").innerHTML = (tts.playing && !tts.paused) ? ICONS.pause : ICONS.play;
@@ -2153,12 +2684,13 @@
       function speakAt(idx) {
         if (!tts.supported) { showToast("Read Aloud not supported in this browser."); return; }
         if (!tts.queue.length || idx < 0 || idx >= tts.queue.length) {
-          tts.playing = false; tts.paused = false; tts.currentId = null; releaseWake(); syncPlayerUI(); return;
+          tts.playing = false; tts.paused = false; tts.briefingMode = false; tts.currentId = null; releaseWake(); syncPlayerUI(); return;
         }
         try { window.speechSynthesis.cancel(); } catch (e) {}
         tts.index = idx;
         const entry = tts.queue[idx];
         tts.currentId = entry.item.id;
+        markRead(entry.item.id);
         tts.playing = true; tts.paused = false;
         const u = new SpeechSynthesisUtterance(`${entry.sec.title}. ${entry.item.title}. ${entry.item.summary}`);
         u.rate = state.ttsRate;
@@ -2260,43 +2792,49 @@
       // ===== Renderers =====
       function renderCategoryPills(enabled) {
         const strip = document.getElementById("cat-strip");
-        const pills = [{ id: "all", label: "All" }, ...enabled.map(s => ({ id: s.id, label: s.short }))];
+        const pills = [{ id: "all", label: "All", accent: null }, ...enabled.map(s => ({ id: s.id, label: s.short, accent: getCategoryAccent(s.id) }))];
         strip.innerHTML = pills.map(p =>
-          `<button type="button" class="cat-pill${!state.filterSaved && state.activeTab === p.id ? " active" : ""}" data-tab="${esc(p.id)}">${esc(p.label)}</button>`
+          `<button type="button" class="cat-pill${!state.filterSaved && state.activeTab === p.id ? " active" : ""}" data-tab="${esc(p.id)}">${p.accent ? `<span class="cat-dot" style="background:${p.accent}"></span>` : ""}${esc(p.label)}</button>`
         ).join("");
       }
 
-      function getVideoPoolForTab(enabled) {
+      function getVideoPoolForTab(enabled, ignoreTab) {
         const enabledIds = new Set(enabled.map(s => s.id));
         const customVids = [];
         enabled.forEach(sec => {
           if (sec.isCustom) {
             const q = sec.query || sec.title;
             customVids.push(
-              { id: "vp-" + sec.id + "-1", secId: sec.id, isCustom: true, source: "YouTube · " + sec.short, dur: "Live", title: q + ": Hands-On Demos & Reviews", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " review demo") },
-              { id: "vp-" + sec.id + "-2", secId: sec.id, isCustom: true, source: "YouTube · " + sec.short, dur: "Live", title: q + ": Deep Dives & Tutorials", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " deep dive tutorial") }
+              { id: "vp-" + sec.id + "-1", secId: sec.id, isCustom: true, source: "YouTube · " + sec.short, dur: "Live", pubDate: "", title: q + ": Hands-On Demos & Reviews", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " review demo") },
+              { id: "vp-" + sec.id + "-2", secId: sec.id, isCustom: true, source: "YouTube · " + sec.short, dur: "Live", pubDate: "", title: q + ": Deep Dives & Tutorials", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " deep dive tutorial") }
             );
           }
           sec.items.filter(i => i.type === "video" && !i.starter).forEach(it => {
-            customVids.push({ id: "vp-u-" + it.id, secId: sec.id, isCustom: sec.isCustom, source: it.source, dur: "Video", title: it.title, url: it.url });
+            customVids.push({ id: "vp-u-" + it.id, secId: sec.id, isCustom: sec.isCustom, source: it.source, dur: "Video", pubDate: it.pubDate || it.isoDate || "", title: it.title, url: it.url });
           });
         });
 
-        const realPool = VIDEO_POOL.filter(v => enabledIds.has(v.secId) && !isDismissed(v.id, null));
-        const activeCustom = customVids.filter(v => !isDismissed(v.id, null));
+        const seenYt = new Set();
+        const combinedReal = [...(state.liveVideos || []), ...VIDEO_POOL].filter(v => {
+          const key = v.ytId || v.id;
+          if (seenYt.has(key)) return false;
+          seenYt.add(key);
+          return enabledIds.has(v.secId) && !isDismissed(v.id, null) && !isSourceMuted(v.source) && passesFreshness(v.pubDate);
+        });
+        const activeCustom = customVids.filter(v => !isDismissed(v.id, null) && !isSourceMuted(v.source));
 
-        if (state.activeTab !== "all") {
-          const allCombined = [...activeCustom, ...realPool];
+        if (!ignoreTab && state.activeTab !== "all") {
+          const allCombined = [...activeCustom, ...combinedReal];
           const matching = allCombined.filter(v => v.secId === state.activeTab);
           const rest = allCombined.filter(v => v.secId !== state.activeTab);
           return matching.length >= 4 ? matching : [...matching, ...rest];
         }
 
-        // In "All" tab: lead with real YouTube videos (with real thumbnails & inline player),
-        // ranked by taste, and interleave at most 2 custom-topic videos starting at slot 4.
-        const rankedReal = realPool.slice();
+        const rankedReal = combinedReal.slice();
         if (state.sortMode === "curated") {
           rankedReal.sort((a, b) => getTasteScore(b.secId, b.source, b.title) - getTasteScore(a.secId, a.source, a.title));
+        } else {
+          rankedReal.sort((a, b) => (parsePubMs(b.pubDate) || 0) - (parsePubMs(a.pubDate) || 0));
         }
         const out = rankedReal.slice();
         activeCustom.slice(0, 2).forEach((cv, i) => {
@@ -2317,12 +2855,14 @@
         if (state.filterSaved) { secWrap.style.display = "none"; return; }
         secWrap.style.display = "flex";
         const pool = getVideoPoolForTab(enabled);
+        const qBtn = document.getElementById("open-queue-btn");
+        if (qBtn) qBtn.textContent = `View All ${pool.length} ▾`;
         document.getElementById("wl-sub").textContent = state.activeTab === "all"
           ? `Featured Videos · ${pool.length} in queue`
           : `${(enabled.find(s => s.id === state.activeTab) || {}).title || ""} Videos · ${pool.length} in queue`;
 
         if (!pool.length) {
-          row.innerHTML = `<div style="font-size:12px;color:var(--ink-soft);padding:10px 0;">All videos dismissed — restore them anytime in Settings → My Taste.</div>`;
+          row.innerHTML = `<div style="font-size:12px;color:var(--ink-soft);padding:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>No videos match this filter.</span>${state.freshness !== "all" ? '<button type="button" class="btn-ghost" data-reset-fresh="1" style="padding:4px 10px;font-size:11px;">Show All Ages</button>' : ''}</div>`;
           return;
         }
         row.innerHTML = pool.slice(0, 10).map((v, idx) => {
@@ -2330,6 +2870,8 @@
           const fb = getCoverArt(v.secId, v.source, v.title, idx + 11);
           const img = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : fb;
           const liked = state.liked.includes(v.id);
+          const inWL = isWatchLater(v.id);
+          const age = formatAgeBadge(v.pubDate);
           return `
             <div class="video-card-wrap">
               <a class="video-card-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" ${ytId ? `data-play-yt="${esc(ytId)}"` : ""} data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}">
@@ -2341,14 +2883,18 @@
                 <h3 class="video-card-title">${esc(v.title)}</h3>
               </a>
               <div class="video-card-bar">
-                <span style="font-size:10.5px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${esc(v.source)}</span>
+                <span style="font-size:10.5px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">${esc(v.source)}</span>
+                ${age ? `<span class="age-badge">${esc(age)}</span>` : ""}
+                <button type="button" class="v-mini-btn${inWL ? " liked" : ""}" data-wl-vid="${esc(v.id)}" aria-label="Watch Later" title="${inWL ? "Remove from Watch Later" : "Save to Watch Later"}">${inWL ? ICONS.bmFill : ICONS.bm}</button>
                 <button type="button" class="v-mini-btn${liked ? " liked" : ""}" data-like-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}" aria-label="Thumbs up" title="More like this">${liked ? ICONS.thumbFill : ICONS.thumb}</button>
                 <button type="button" class="v-mini-btn dislike" data-dislike-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}" aria-label="Thumbs down" title="Less like this">${ICONS.thumbDown}</button>
                 <div class="v-menu-wrap">
                   <button type="button" class="v-mini-btn" data-vmenu-toggle="${esc(v.id)}" aria-label="Video options" title="More options" aria-haspopup="true" aria-expanded="false">${ICONS.dots}</button>
                   <div class="v-menu-pop" data-vmenu-pop="${esc(v.id)}" role="menu">
+                    <button type="button" class="v-menu-item" role="menuitem" data-wl-vid="${esc(v.id)}">${inWL ? ICONS.bmFill : ICONS.bm} ${inWL ? "Remove Watch Later" : "Watch Later"}</button>
                     <button type="button" class="v-menu-item" role="menuitem" data-dismiss-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}">${ICONS.close} Mark Watched / Hide</button>
                     <button type="button" class="v-menu-item" role="menuitem" data-dislike-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}">${ICONS.thumbDown} Not Interested</button>
+                    <button type="button" class="v-menu-item" role="menuitem" data-mute-src="${esc(v.source)}">${ICONS.mute} Mute ${esc(v.source.slice(0, 18))}</button>
                     <a class="v-menu-item" role="menuitem" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext} Open in YouTube</a>
                   </div>
                 </div>
@@ -2364,14 +2910,19 @@
         const saved = state.bookmarks.includes(item.id);
         const liked = state.liked.includes(item.id);
         const playing = tts.currentId === item.id;
+        const read = isReadItem(item.id);
+        const accent = getCategoryAccent(sec.id);
         const img = getImg(item, sec.id, idx, usedHeroSecs);
         const fb = getCoverArt(sec.id, item.source, item.title, idx);
+        const ageText = formatAgeBadge(item.pubDate || item.isoDate || item.date);
+        const dotHtml = `<span class="cat-dot" style="background:${accent}"></span>`;
+        const readHtml = read ? '<span class="read-pill">✓ Read</span>' : '';
         const eyebrow = isWide
-          ? `${!item.starter ? '<span class="live-dot">LIVE</span>' : ''}${esc(sec.short.toUpperCase())} · ${item.isNew ? "FEATURED" : esc(item.date.toUpperCase())} · ${esc((item.readTime || "READ").toUpperCase())}`
-          : `${!item.starter ? '<span class="live-dot">LIVE</span>' : ''}${esc(sec.short.toUpperCase())}`;
+          ? `${!item.starter ? '<span class="live-dot">LIVE</span>' : ''}${dotHtml}${esc(sec.short.toUpperCase())}${ageText ? ` · <span class="age-badge">${esc(ageText)}</span>` : ""} · ${esc((item.readTime || "READ").toUpperCase())}${readHtml}`
+          : `${!item.starter ? '<span class="live-dot">LIVE</span>' : ''}${dotHtml}${esc(sec.short.toUpperCase())}${ageText ? ` · <span class="age-badge">${esc(ageText)}</span>` : ""}${readHtml}`;
 
         return `
-          <article class="bento-card${isWide ? " wide" : ""}${playing ? " is-playing" : ""}" data-card-id="${esc(item.id)}" data-swipe-dismiss="${esc(item.id)}" data-surl="${esc(item.url)}" data-ssec="${esc(sec.id)}" data-ssrc="${esc(item.source)}" data-stitle="${esc(item.title)}">
+          <article class="bento-card${isWide ? " wide" : ""}${playing ? " is-playing" : ""}${read ? " is-read" : ""}" data-card-id="${esc(item.id)}" data-swipe-dismiss="${esc(item.id)}" data-surl="${esc(item.url)}" data-ssec="${esc(sec.id)}" data-ssrc="${esc(item.source)}" data-stitle="${esc(item.title)}">
             <a class="bento-media" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-open-story="${esc(item.id)}" data-open-sec="${esc(sec.id)}" data-open-src="${esc(item.source)}" data-open-title="${esc(item.title)}">
               <img src="${img}" data-fb="${fb}" alt="${esc(item.title)}" loading="lazy" />
             </a>
@@ -2379,7 +2930,8 @@
               <div class="bento-eyebrow-row">
                 <span class="bento-eyebrow">${eyebrow}</span>
                 <div style="display:inline-flex;align-items:center;gap:2px;">
-                  ${isWide ? "" : `<button type="button" class="act-icon-only${saved ? " active" : ""}" data-bm="${esc(item.id)}" aria-label="Save">${saved ? ICONS.bmFill : ICONS.bm}</button>`}
+                  ${isWide ? "" : `<button type="button" class="act-icon-only${saved ? " active" : ""}" data-bm="${esc(item.id)}" aria-label="Save">${saved ? ICONS.bmFill : ICONS.bm}</button>
+                <button type="button" class="act-icon-only" data-mute-src="${esc(item.source)}" aria-label="Mute source" title="Mute ${esc(item.source)}">${ICONS.mute}</button>`}
                   <button type="button" class="act-icon-only" data-dismiss-story="${esc(item.id)}" aria-label="Dismiss story" title="Not interested / Dismiss">${ICONS.close}</button>
                 </div>
               </div>
@@ -2393,6 +2945,7 @@
                     <button type="button" class="act-btn${playing ? " active" : ""}" data-listen="${esc(item.id)}">${ICONS.listen} Listen</button>
                     <button type="button" class="act-btn" data-share="${esc(item.id)}">${ICONS.share} Share</button>
                     <button type="button" class="act-btn${saved ? " active" : ""}" data-bm="${esc(item.id)}">${saved ? ICONS.bmFill : ICONS.bm} Save</button>
+                    <button type="button" class="act-btn" data-mute-src="${esc(item.source)}" title="Mute ${esc(item.source)}">${ICONS.mute} Mute</button>
                   </div>
                   <span class="source-by">${esc(item.source)}</span>
                 ` : `
@@ -2417,7 +2970,21 @@
         }
         // Rhythm: 1 wide hero, then pairs of 2 compact tiles, interleaving wide every 5 cards
         const usedHeroSecs = new Set();
-        root.innerHTML = `<div class="bento-grid">${entries.map((ent, i) => buildBentoCard(ent, i % 5 === 0, usedHeroSecs)).join("")}</div>`;
+        const showCaughtUp = PREV_VISIT_TS > 0 && !state.filterSaved && (state.activeTab === "all" || state.sortMode === "newest");
+        let seenNewer = false, insertedDiv = false;
+        const chunks = [];
+        entries.forEach((ent, i) => {
+          if (showCaughtUp && !insertedDiv) {
+            const pMs = parsePubMs(ent.item.pubDate || ent.item.isoDate || ent.item.date) || 0;
+            if (pMs > PREV_VISIT_TS) seenNewer = true;
+            else if (seenNewer && pMs <= PREV_VISIT_TS) {
+              chunks.push(`<div class="caught-up-div"><span>All caught up · Seen earlier</span></div>`);
+              insertedDiv = true;
+            }
+          }
+          chunks.push(buildBentoCard(ent, i % 5 === 0, usedHeroSecs));
+        });
+        root.innerHTML = `<div class="bento-grid">${chunks.join("")}</div>`;
         attachFallbacks(root);
         attachSwipeDismiss(root);
       }
@@ -2465,14 +3032,26 @@
       function renderCompact(entries, root) {
         if (!entries.length) { root.innerHTML = `<div class="empty-state">No stories match.</div>`; return; }
         const usedHeroSecs = new Set();
+        const showCaughtUp = PREV_VISIT_TS > 0 && !state.filterSaved && (state.activeTab === "all" || state.sortMode === "newest");
+        let seenNewer = false, insertedDiv = false;
         root.innerHTML = `<div class="compact-list">${entries.map(({ item, sec, idx }) => {
           const saved = state.bookmarks.includes(item.id);
           const playing = tts.currentId === item.id;
-          return `
-            <div class="compact-row${playing ? " is-playing" : ""}" data-card-id="${esc(item.id)}" data-swipe-dismiss="${esc(item.id)}" data-surl="${esc(item.url)}" data-ssec="${esc(sec.id)}" data-ssrc="${esc(item.source)}" data-stitle="${esc(item.title)}">
+          const read = isReadItem(item.id);
+          let divHtml = "";
+          if (showCaughtUp && !insertedDiv) {
+            const pMs = parsePubMs(item.pubDate || item.isoDate || item.date) || 0;
+            if (pMs > PREV_VISIT_TS) seenNewer = true;
+            else if (seenNewer && pMs <= PREV_VISIT_TS) {
+              divHtml = `<div class="caught-up-div"><span>All caught up · Seen earlier</span></div>`;
+              insertedDiv = true;
+            }
+          }
+          return `${divHtml}
+            <div class="compact-row${playing ? " is-playing" : ""}${read ? " is-read" : ""}" data-card-id="${esc(item.id)}" data-swipe-dismiss="${esc(item.id)}" data-surl="${esc(item.url)}" data-ssec="${esc(sec.id)}" data-ssrc="${esc(item.source)}" data-stitle="${esc(item.title)}">
               <img class="compact-thumb" src="${getImg(item, sec.id, idx, usedHeroSecs)}" data-fb="${getCoverArt(sec.id, item.source, item.title, idx)}" alt="" loading="lazy" />
               <div class="compact-main">
-                <div class="compact-meta">${esc(sec.short)} · ${esc(item.source)} · ${esc(item.date)}</div>
+                <div class="compact-meta"><span class="cat-dot" style="background:${getCategoryAccent(sec.id)}"></span>${esc(sec.short)} · ${esc(item.source)} · <span class="age-badge">${esc(formatAgeBadge(item.pubDate || item.isoDate || item.date) || item.date)}</span></div>
                 <h3 class="compact-title"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-open-story="${esc(item.id)}" data-open-sec="${esc(sec.id)}" data-open-src="${esc(item.source)}" data-open-title="${esc(item.title)}">${esc(item.title)}</a></h3>
               </div>
               <div class="compact-actions" style="flex-direction:row;align-items:center;gap:2px;">
@@ -2515,19 +3094,88 @@
         });
       }
 
+      function renderWatchLaterView(root) {
+        const list = state.watchLater || [];
+        if (!list.length) {
+          root.innerHTML += `<div class="empty-state">No Watch Later videos saved yet. Tap the bookmark icon on any Watch &amp; Learn video to save it here.</div>`;
+          return;
+        }
+        const cards = list.map((v, idx) => {
+          const ytId = v.ytId || extractYouTubeId(v.url);
+          const fb = getCoverArt(v.secId, v.source, v.title, idx + 21);
+          const img = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : fb;
+          const age = formatAgeBadge(v.pubDate);
+          return `
+            <div class="wl-saved-card">
+              <button type="button" class="q-thumb-btn" ${ytId ? `data-play-yt="${esc(ytId)}"` : ""} data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}" style="width:128px;height:72px;">
+                <img src="${img}" data-fb="${fb}" alt="${esc(v.title)}" loading="lazy" />
+                <span class="q-thumb-dur">${esc(v.dur || "Video")}</span>
+              </button>
+              <div class="q-main" style="min-width:180px;">
+                <h3 class="q-title" ${ytId ? `data-play-yt="${esc(ytId)}"` : ""} data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}">${esc(v.title)}</h3>
+                <div class="q-meta">
+                  <span>${esc(v.source)}</span>
+                  ${age ? `<span class="age-badge">${esc(age)}</span>` : ""}
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                  ${ytId ? `<button type="button" class="btn-primary" style="padding:5px 10px;font-size:11px;" data-play-yt="${esc(ytId)}" data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}">Play Pop-Up</button>` : ""}
+                  <a class="btn-ghost" style="padding:5px 10px;font-size:11px;text-decoration:none;" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Open in YouTube ↗</a>
+                  <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:11px;color:#f87171;border-color:rgba(248,113,113,0.35);" data-wl-vid="${esc(v.id)}">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        root.innerHTML += `<div class="wl-saved-list">${cards}</div>`;
+        attachFallbacks(root);
+      }
+
       function render() {
         applyTheme();
         const enabled = getEnabledSections();
         renderCategoryPills(enabled);
         renderVideoRow(enabled);
-        document.getElementById("saved-count").textContent = state.bookmarks.length;
+        const totalSaved = state.bookmarks.length + (state.watchLater || []).length;
+        document.getElementById("saved-count").textContent = totalSaved;
         document.getElementById("saved-filter-btn").classList.toggle("active", state.filterSaved);
         document.getElementById("sort-toggle-btn").textContent = state.sortMode === "newest" ? "Newest" : "For You";
+        const fsSel = document.getElementById("freshness-select");
+        if (fsSel) {
+          fsSel.value = state.freshness || "all";
+          fsSel.classList.toggle("active", state.freshness && state.freshness !== "all");
+        }
         document.getElementById("updated-time-label").textContent = state.lastUpdated ? `Updated ${state.lastUpdated}` : "Starter + Live RSS";
         document.querySelectorAll("[data-layout]").forEach(b => b.classList.toggle("active", b.getAttribute("data-layout") === state.layout));
 
-        const entries = getCurrentEntries();
         const root = document.getElementById("feed-view");
+        if (state.filterSaved) {
+          root.innerHTML = `
+            <div class="saved-tabs" role="tablist">
+              <button type="button" class="saved-tab-btn${state.savedSubTab !== "videos" ? " active" : ""}" data-saved-tab="articles" role="tab">Saved Articles (${state.bookmarks.length})</button>
+              <button type="button" class="saved-tab-btn${state.savedSubTab === "videos" ? " active" : ""}" data-saved-tab="videos" role="tab">Watch Later Videos (${(state.watchLater || []).length})</button>
+            </div>
+          `;
+          if (state.savedSubTab === "videos") {
+            renderWatchLaterView(root);
+            syncPlayerUI();
+            return;
+          }
+          const subHost = document.createElement("div");
+          root.appendChild(subHost);
+          const entries = getCurrentEntries();
+          if (state.layout === "flipbook") renderFlipbook(entries, subHost);
+          else if (state.layout === "compact") renderCompact(entries, subHost);
+          else renderBento(entries, subHost);
+          syncPlayerUI();
+          return;
+        }
+
+        const entries = getCurrentEntries();
+        if (!entries.length && state.freshness !== "all") {
+          root.innerHTML = `<div class="empty-state">No stories within the last ${esc(state.freshness)}. <div style="margin-top:10px;"><button type="button" class="btn-primary" data-reset-fresh="1">Show All Ages</button></div></div>`;
+          syncPlayerUI();
+          return;
+        }
         if (state.layout === "flipbook") renderFlipbook(entries, root);
         else if (state.layout === "compact") renderCompact(entries, root);
         else renderBento(entries, root);
@@ -2645,10 +3293,11 @@
               if (seen.has(link)) return;
               const desc = String(entry.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 165);
               const thumb = extractArticleImage(entry);
-              const iso = String(entry.pubDate || "").slice(0, 10) || "2026-12-16";
+              const rawPub = String(entry.pubDate || "").trim();
+              const iso = rawPub.slice(0, 10) || "2026-12-16";
               sec.items.unshift({
                 id: `live-${feed.id}-${idx}-${Date.now()}`, sectionId: sec.id, type: "article",
-                source: feed.title, date: iso, isoDate: iso, readTime: "RSS",
+                source: feed.title, date: iso, isoDate: iso, pubDate: rawPub || iso, readTime: "RSS",
                 title, summary: desc ? desc + "…" : "Tap to read the full article.",
                 url: link, starter: false, isNew: true, img: thumb
               });
@@ -2667,14 +3316,17 @@
 
       // ===== Modal =====
       function renderModal() {
-        document.getElementById("section-toggles-list").innerHTML = state.sections.map(sec => `
+        document.getElementById("section-toggles-list").innerHTML = state.sections.map((sec, idx) => `
           <div class="toggle-row">
             <div style="min-width:0;flex:1;">
-              <div style="font-size:13px;font-weight:700;">${esc(sec.title)} (${sec.items.length})${sec.isCustom ? ' <span style="font-size:10px;color:var(--accent);font-family:var(--font-mono);margin-left:4px;">CUSTOM</span>' : ''}</div>
+              <div style="font-size:13px;font-weight:700;"><span class="cat-dot" style="background:${getCategoryAccent(sec.id)}"></span>${esc(sec.title)} (${sec.items.length})${sec.isCustom ? ' <span style="font-size:10px;color:var(--accent);font-family:var(--font-mono);margin-left:4px;">CUSTOM</span>' : ''}</div>
               <div style="font-size:11px;color:var(--ink-soft);">${esc(sec.subtitle)}</div>
             </div>
-            <div style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0;">
-              ${sec.isCustom ? `<button type="button" class="btn-ghost" data-del-cat="${esc(sec.id)}" aria-label="Delete ${esc(sec.title)}" style="padding:4px 9px;font-size:11px;color:#f87171;border-color:rgba(248,113,113,0.4);">Delete</button>` : ''}
+            <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
+              <button type="button" class="ord-btn" data-pin-sec="${esc(sec.id)}" title="Pin to front" ${idx === 0 ? "disabled" : ""}>⤒</button>
+              <button type="button" class="ord-btn" data-move-sec="${esc(sec.id)}" data-dir="-1" title="Move up" ${idx === 0 ? "disabled" : ""}>↑</button>
+              <button type="button" class="ord-btn" data-move-sec="${esc(sec.id)}" data-dir="1" title="Move down" ${idx === state.sections.length - 1 ? "disabled" : ""}>↓</button>
+              ${sec.isCustom ? `<button type="button" class="btn-ghost" data-del-cat="${esc(sec.id)}" aria-label="Delete ${esc(sec.title)}" style="padding:4px 8px;font-size:11px;color:#f87171;border-color:rgba(248,113,113,0.4);">Del</button>` : ''}
               <label class="switch"><input type="checkbox" data-toggle-sec="${esc(sec.id)}" ${sec.enabled ? "checked" : ""} /><span class="slider"></span></label>
             </div>
           </div>
@@ -2711,6 +3363,10 @@
         if (mEl) mEl.innerHTML = neg.length
           ? neg.slice(0, 12).map(x => `<span class="taste-chip neg">− ${esc(x.text)}</span>`).join("")
           : `<span style="font-size:12px;color:var(--ink-soft);">Nothing muted yet. Dismiss or swipe away stories to downrank them.</span>`;
+        const msEl = document.getElementById("muted-sources-list");
+        if (msEl) msEl.innerHTML = (state.mutedSources || []).length
+          ? state.mutedSources.map(src => `<button type="button" class="taste-chip neg unmute" data-unmute-src="${esc(src)}" title="Tap to unmute">${esc(src)} ✕</button>`).join("")
+          : `<span style="font-size:12px;color:var(--ink-soft);">No muted sites or YouTube channels. Use ⋮ → Mute on any video or Mute on a story card.</span>`;
         const stEl = document.getElementById("taste-stats-label");
         if (stEl) stEl.textContent = `${state.liked.length} liked · ${state.dismissed.length} dismissed`;
       }
@@ -2783,6 +3439,67 @@
           toggleLike(lkV.getAttribute("data-like-vid"), lkV.getAttribute("data-vsec"), lkV.getAttribute("data-vsrc"), lkV.getAttribute("data-vtitle"));
           return;
         }
+        const rfBtn = e.target.closest("[data-reset-fresh]");
+        if (rfBtn) {
+          state.freshness = "all";
+          saveState();
+          render();
+          return;
+        }
+        const stBtn = e.target.closest("[data-saved-tab]");
+        if (stBtn) {
+          state.savedSubTab = stBtn.getAttribute("data-saved-tab");
+          saveState();
+          render();
+          return;
+        }
+        const wlBtn = e.target.closest("[data-wl-vid]");
+        if (wlBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const vidObj = findVideoById(wlBtn.getAttribute("data-wl-vid"));
+          if (vidObj) toggleWatchLater(vidObj);
+          document.querySelectorAll(".v-menu-pop.open").forEach(el => el.classList.remove("open"));
+          return;
+        }
+        const mtBtn = e.target.closest("[data-mute-src]");
+        if (mtBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          muteSource(mtBtn.getAttribute("data-mute-src"));
+          document.querySelectorAll(".v-menu-pop.open").forEach(el => el.classList.remove("open"));
+          return;
+        }
+        const mvSec = e.target.closest("[data-move-sec]");
+        if (mvSec) {
+          const sid = mvSec.getAttribute("data-move-sec");
+          const dir = Number(mvSec.getAttribute("data-dir"));
+          const idx = state.sections.findIndex(s => s.id === sid);
+          const nxt = idx + dir;
+          if (idx >= 0 && nxt >= 0 && nxt < state.sections.length) {
+            const [item] = state.sections.splice(idx, 1);
+            state.sections.splice(nxt, 0, item);
+            saveState(); render(); renderModal();
+          }
+          return;
+        }
+        const pinSec = e.target.closest("[data-pin-sec]");
+        if (pinSec) {
+          const sid = pinSec.getAttribute("data-pin-sec");
+          const idx = state.sections.findIndex(s => s.id === sid);
+          if (idx > 0) {
+            const [item] = state.sections.splice(idx, 1);
+            state.sections.unshift(item);
+            saveState(); render(); renderModal();
+            showToast(`Pinned ${item.short} to front`);
+          }
+          return;
+        }
+        const umBtn = e.target.closest("[data-unmute-src]");
+        if (umBtn) {
+          unmuteSource(umBtn.getAttribute("data-unmute-src"));
+          return;
+        }
         const vmToggle = e.target.closest("[data-vmenu-toggle]");
         if (vmToggle) {
           e.preventDefault();
@@ -2805,7 +3522,7 @@
           const src = playYt.getAttribute("data-open-src") || "YouTube";
           const sec = playYt.getAttribute("data-open-sec") || "";
           recordTaste(sec, src, title, 1.5);
-          openYtModal(ytId, title, src);
+          openYtModal(ytId, title, src, playYt.getAttribute("data-open-vid"), sec);
           return;
         }
         const dmV = e.target.closest("[data-dismiss-vid]");
@@ -2813,6 +3530,7 @@
           e.preventDefault();
           e.stopPropagation();
           dismissItem(dmV.getAttribute("data-dismiss-vid"), null, dmV.getAttribute("data-vsec"), dmV.getAttribute("data-vsrc"), dmV.getAttribute("data-vtitle"), true);
+          if (document.getElementById("queue-modal").classList.contains("open")) renderQueueModal();
           return;
         }
         const dlV = e.target.closest("[data-dislike-vid]");
@@ -2820,6 +3538,7 @@
           e.preventDefault();
           e.stopPropagation();
           dislikeItem(dlV.getAttribute("data-dislike-vid"), null, dlV.getAttribute("data-vsec"), dlV.getAttribute("data-vsrc"), dlV.getAttribute("data-vtitle"), true);
+          if (document.getElementById("queue-modal").classList.contains("open")) renderQueueModal();
           return;
         }
         const dlS = e.target.closest("[data-dislike-story]");
@@ -2832,21 +3551,38 @@
         }
         const op = e.target.closest("[data-open-story],[data-open-vid]");
         if (op) {
+          const sid = op.getAttribute("data-open-story");
+          if (sid) markRead(sid);
           recordTaste(op.getAttribute("data-open-sec"), op.getAttribute("data-open-src"), op.getAttribute("data-open-title"), 1.5);
         }
         const cp = e.target.closest("[data-copy-target]");
         if (cp) { const el = document.getElementById(cp.getAttribute("data-copy-target")); if (el) copyText(el.textContent.trim(), "Copied!"); }
       });
 
-      function openYtModal(ytId, title, source) {
+      let activeYtModalVideo = null;
+      function syncYtModalWatchLater() {
+        const btn = document.getElementById("yt-watch-later-btn");
+        if (!btn || !activeYtModalVideo) return;
+        const saved = isWatchLater(activeYtModalVideo.id);
+        btn.textContent = saved ? "✓ In Watch Later" : "+ Watch Later";
+      }
+      function openYtModal(ytId, title, source, vidId, secId) {
         const modal = document.getElementById("yt-modal");
         const frame = document.getElementById("yt-embed-frame");
+        const found = (vidId && findVideoById(vidId)) || VIDEO_POOL.find(v => v.ytId === ytId) || {
+          id: vidId || ("yt-" + ytId), secId: secId || "tech", ytId, source, dur: "Video", title, url: `https://www.youtube.com/watch?v=${ytId}`, pubDate: ""
+        };
+        activeYtModalVideo = found;
         document.getElementById("yt-modal-title").textContent = title;
-        document.getElementById("yt-modal-src").textContent = source + " · YouTube";
+        document.getElementById("yt-modal-src").textContent = source + " · YouTube" + (found.pubDate ? " · " + formatAgeBadge(found.pubDate) : "");
         document.getElementById("yt-open-external").href = `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`;
         frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1`;
+        syncYtModalWatchLater();
         modal.classList.add("open");
       }
+      document.getElementById("yt-watch-later-btn").addEventListener("click", () => {
+        if (activeYtModalVideo) toggleWatchLater(activeYtModalVideo);
+      });
       function closeYtModal() {
         const modal = document.getElementById("yt-modal");
         const frame = document.getElementById("yt-embed-frame");
@@ -2863,6 +3599,257 @@
           document.querySelectorAll(".v-menu-pop.open").forEach(el => el.classList.remove("open"));
         }
       });
+
+      const freshSel = document.getElementById("freshness-select");
+      if (freshSel) {
+        freshSel.addEventListener("change", () => {
+          state.freshness = freshSel.value;
+          saveState();
+          render();
+        });
+      }
+
+      // ===== Full Video Queue Drawer & Pull Fresh Videos =====
+      const YT_CHANNEL_FEEDS = [
+        { secId: "tech", name: "JerryRigEverything", chId: "UCWFKCr40YwOZQx8FHU_ZqqQ" },
+        { secId: "ai", name: "Teacher's Tech", chId: "UCO66zvpQorlNfs_7hFCfmaw" },
+        { secId: "science", name: "Veritasium", chId: "UCHnyfMqiRRG1u-2MsSQLbXA" },
+        { secId: "vikings", name: "TheFootballFreak", chId: "UCWCdAy80pOCKZ0yZ3Yjc7Xw" },
+        { secId: "smarthome", name: "Smart Home Solver", chId: "UCwOBG77Tm8cE24FPxHb_abw" },
+        { secId: "bbq", name: "Mad Scientist BBQ", chId: "UCselvHbb5ah0sEqZrFa-7nA" },
+        { secId: "wood", name: "Bourbon Moth", chId: "UCQ_bmgSrYsQS0LboA_tZpEw" }
+      ];
+
+      function renderQueueModal() {
+        const enabled = getEnabledSections();
+        const catSel = document.getElementById("queue-cat-filter");
+        const curCat = catSel.value || "all";
+        catSel.innerHTML = `<option value="all">All Categories</option>` + enabled.map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join("");
+        catSel.value = enabled.some(s => s.id === curCat) ? curCat : "all";
+
+        let pool = getVideoPoolForTab(enabled, true);
+        if (catSel.value !== "all") pool = pool.filter(v => v.secId === catSel.value);
+        document.getElementById("queue-count-meta").textContent = `${pool.length} videos`;
+        const listEl = document.getElementById("queue-list");
+        if (!pool.length) {
+          listEl.innerHTML = `<div class="empty-state">No queued videos in this filter.</div>`;
+          return;
+        }
+        listEl.innerHTML = pool.map((v, idx) => {
+          const ytId = v.ytId || extractYouTubeId(v.url);
+          const fb = getCoverArt(v.secId, v.source, v.title, idx + 31);
+          const img = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : fb;
+          const age = formatAgeBadge(v.pubDate);
+          const liked = state.liked.includes(v.id);
+          const inWL = isWatchLater(v.id);
+          return `
+            <div class="q-row">
+              <button type="button" class="q-thumb-btn" ${ytId ? `data-play-yt="${esc(ytId)}"` : ""} data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}">
+                <img src="${img}" data-fb="${fb}" alt="" loading="lazy" />
+                <span class="q-thumb-dur">${esc(v.dur || "Video")}</span>
+              </button>
+              <div class="q-main">
+                <h4 class="q-title" ${ytId ? `data-play-yt="${esc(ytId)}"` : ""} data-open-vid="${esc(v.id)}" data-open-sec="${esc(v.secId)}" data-open-src="${esc(v.source)}" data-open-title="${esc(v.title)}">${esc(v.title)}</h4>
+                <div class="q-meta">
+                  <span>${esc(v.source)}</span>
+                  ${age ? `<span class="age-badge">${esc(age)}</span>` : ""}
+                </div>
+              </div>
+              <div class="q-actions">
+                <button type="button" class="v-mini-btn${inWL ? " liked" : ""}" data-wl-vid="${esc(v.id)}" title="Watch Later">${inWL ? ICONS.bmFill : ICONS.bm}</button>
+                <button type="button" class="v-mini-btn${liked ? " liked" : ""}" data-like-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}" title="Thumbs up">${liked ? ICONS.thumbFill : ICONS.thumb}</button>
+                <button type="button" class="v-mini-btn dislike" data-dislike-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}" title="Thumbs down">${ICONS.thumbDown}</button>
+                <div class="v-menu-wrap">
+                  <button type="button" class="v-mini-btn" data-vmenu-toggle="q-${esc(v.id)}" title="More options">${ICONS.dots}</button>
+                  <div class="v-menu-pop" data-vmenu-pop="q-${esc(v.id)}" role="menu">
+                    <button type="button" class="v-menu-item" role="menuitem" data-dismiss-vid="${esc(v.id)}" data-vsec="${esc(v.secId)}" data-vsrc="${esc(v.source)}" data-vtitle="${esc(v.title)}">${ICONS.close} Mark Watched / Hide</button>
+                    <button type="button" class="v-menu-item" role="menuitem" data-mute-src="${esc(v.source)}">${ICONS.mute} Mute ${esc(v.source.slice(0, 18))}</button>
+                    <a class="v-menu-item" role="menuitem" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext} Open in YouTube</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        attachFallbacks(listEl);
+      }
+
+      document.getElementById("open-queue-btn").addEventListener("click", () => {
+        renderQueueModal();
+        document.getElementById("queue-modal").classList.add("open");
+      });
+      document.getElementById("queue-modal-close").addEventListener("click", () => {
+        document.getElementById("queue-modal").classList.remove("open");
+      });
+      document.getElementById("queue-modal").addEventListener("click", e => {
+        if (e.target.id === "queue-modal") document.getElementById("queue-modal").classList.remove("open");
+      });
+      document.getElementById("queue-cat-filter").addEventListener("change", renderQueueModal);
+
+      document.getElementById("pull-fresh-vids-btn").addEventListener("click", async () => {
+        const btn = document.getElementById("pull-fresh-vids-btn");
+        btn.disabled = true;
+        btn.textContent = "Pulling…";
+        let added = 0;
+        const existingIds = new Set([...(state.liveVideos || []), ...VIDEO_POOL].map(v => v.ytId));
+        await Promise.allSettled(YT_CHANNEL_FEEDS.map(async ch => {
+          try {
+            const rss = `https://www.youtube.com/feeds/videos.xml?channel_id=${ch.chId}`;
+            const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss));
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data.status !== "ok" || !Array.isArray(data.items)) return;
+            data.items.slice(0, 2).forEach(it => {
+              const title = String(it.title || "").trim();
+              if (!title || /\bnasa\b/i.test(title) || /\bwebb telescope\b/i.test(title)) return;
+              const ytId = extractYouTubeId(it.link);
+              if (!ytId || existingIds.has(ytId)) return;
+              existingIds.add(ytId);
+              state.liveVideos.unshift({
+                id: "yt-live-" + ytId, secId: ch.secId, ytId, source: ch.name,
+                dur: "New", pubDate: String(it.pubDate || "").trim(), title,
+                url: `https://www.youtube.com/watch?v=${ytId}`
+              });
+              added++;
+            });
+          } catch (e) {}
+        }));
+        btn.disabled = false;
+        btn.textContent = "Pull Fresh Videos";
+        saveState();
+        render();
+        renderQueueModal();
+        showToast(added > 0 ? `Added ${added} fresh YouTube video${added === 1 ? "" : "s"}` : "Video queue is up to date");
+      });
+
+      // ===== Export / Import Backup (Settings -> My Taste) =====
+      function buildBackupPayload() {
+        return JSON.stringify({
+          app: "DocsDispatch",
+          version: 4,
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
+          layout: state.layout,
+          sortMode: state.sortMode,
+          freshness: state.freshness,
+          sections: state.sections.filter(s => !s.isCustom).map(s => ({ id: s.id, enabled: s.enabled })),
+          customSections: state.sections.filter(s => s.isCustom).map(s => ({ id: s.id, title: s.title, enabled: s.enabled })),
+          customFeeds: state.customFeeds,
+          bookmarks: state.bookmarks,
+          watchLater: state.watchLater,
+          mutedSources: state.mutedSources,
+          liked: state.liked,
+          readIds: state.readIds,
+          sectionOrder: state.sections.map(s => s.id),
+          dismissed: state.dismissed,
+          taste: state.taste
+        }, null, 2);
+      }
+
+      function applyBackupJson(rawText) {
+        try {
+          const data = JSON.parse(rawText);
+          if (!data || typeof data !== "object") throw new Error("Invalid JSON");
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          state = loadState();
+          saveState();
+          render();
+          renderModal();
+          showToast("Backup restored cleanly!");
+        } catch (err) {
+          showToast("Could not read backup JSON — check the file");
+        }
+      }
+
+      document.getElementById("export-backup-btn").addEventListener("click", () => {
+        const json = buildBackupPayload();
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `docs-dispatch-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Exported backup .json");
+      });
+
+      document.getElementById("copy-backup-btn").addEventListener("click", () => {
+        copyText(buildBackupPayload(), "Backup JSON copied to clipboard!");
+      });
+
+      document.getElementById("import-backup-btn").addEventListener("click", () => {
+        document.getElementById("import-backup-file").click();
+      });
+
+      document.getElementById("import-backup-file").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => applyBackupJson(String(reader.result || ""));
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("paste-backup-toggle-btn").addEventListener("click", () => {
+        const area = document.getElementById("paste-backup-area");
+        const acts = document.getElementById("paste-backup-actions");
+        const open = !area.classList.contains("open");
+        area.classList.toggle("open", open);
+        acts.style.display = open ? "block" : "none";
+        if (open) area.focus();
+      });
+
+      document.getElementById("apply-paste-backup-btn").addEventListener("click", () => {
+        const area = document.getElementById("paste-backup-area");
+        applyBackupJson(area.value.trim());
+        area.value = "";
+        area.classList.remove("open");
+        document.getElementById("paste-backup-actions").style.display = "none";
+      });
+
+      // ===== One-Tap "Top 5" Morning Audio Briefing =====
+      document.getElementById("top5-briefing-btn").addEventListener("click", () => {
+        const enabled = getEnabledSections();
+        const pool = buildAllMix(enabled);
+        const unread = pool.filter(e => !isReadItem(e.item.id));
+        const source = unread.length >= 3 ? unread : pool;
+        const ranked = source.slice().sort((a, b) => {
+          const sa = getTasteScore(a.sec.id, a.item.source, a.item.title) + (a.item.starter ? 0 : 2);
+          const sb = getTasteScore(b.sec.id, b.item.source, b.item.title) + (b.item.starter ? 0 : 2);
+          return sb - sa;
+        });
+        const picked = [];
+        const perSec = {};
+        for (const ent of ranked) {
+          if (picked.length >= 5) break;
+          const cnt = perSec[ent.sec.id] || 0;
+          if (cnt >= 2 && ranked.length > 8) continue;
+          perSec[ent.sec.id] = cnt + 1;
+          picked.push(ent);
+        }
+        if (!picked.length) { showToast("No stories available for briefing."); return; }
+        tts.briefingMode = true;
+        tts.queue = picked;
+        if (state.keepAwake) acquireWake();
+        speakAt(0);
+        showToast(`Playing Top ${picked.length} Morning Briefing`);
+      });
+
+      document.getElementById("reset-read-btn").addEventListener("click", () => {
+        state.readIds = [];
+        saveState();
+        render();
+        showToast("Read state cleared");
+      });
+
+      // ===== Safe Offline Service Worker Registration (GitHub Pages / HTTPS) =====
+      if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
 
       const fsBtn = document.getElementById("fullscreen-btn");
       function syncFsIcon() {
